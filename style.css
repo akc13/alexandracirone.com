@@ -468,3 +468,10 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .btn-ghost:hover { background: var(--teal-deep); color: #fff; }
 @media (max-width: 800px) { .examples { grid-template-columns: 1fr; } }
 .example-body .tag { align-self: flex-start; }
+
+.example h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 0.6rem; }
+.skill-list { list-style: none; display: grid; gap: 0.45rem; margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+.skill-list li { padding-left: 1.1rem; position: relative; line-height: 1.45; }
+.skill-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.skill-list strong { color: var(--ink); font-weight: 600; margin-right: 0.25rem; }
+.skill-list strong::after { content: ":"; }

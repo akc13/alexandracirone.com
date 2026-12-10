@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data science and AI | Alex Cirone</title>
+    <title>Data science and machine learning | Alex Cirone</title>
     <!-- Inter: a clean, modern font from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +37,8 @@
         <section class="page-head">
             <div class="wrap">
                 <a class="text-link back" href="../projects.html">&larr; All projects</a>
-                <span class="tag">Data &amp; AI</span>
-                <h1>Data science and AI</h1>
+                <span class="tag">Data science &amp; ML</span>
+                <h1>Data science and machine learning</h1>
                 <p class="lede">I love understanding how AI really works. Here are a few things I built in MIT&rsquo;s data science program, each one taking messy real-world data and turning it into something a team could act on. Click any of them to read the full work.</p>
                 <ul class="skills big">
                     <li>Python</li><li>Exploratory analysis</li><li>Data cleaning</li><li>PCA &amp; t-SNE</li><li>Clustering</li><li>Model evaluation</li><li>Data storytelling</li>
@@ -56,7 +56,15 @@
                         <h3><a href="../files/customer-segmentation-report.pdf" target="_blank" rel="noopener">Finding five kinds of shoppers</a></h3>
                         <ul class="stats"><li>2,240 shoppers</li><li>8 models compared</li><li>5 customer groups</li></ul>
                         <p>I compared eight unsupervised models to sort 2,240 grocery shoppers into groups, then picked K-Means with 5 groups because it gave marketing the clearest picture of who to talk to and how. The top-scoring model would have sent nearly every ad to one group, so I chose the one people could actually use.</p>
-                        <ul class="skills"><li>Data cleaning</li><li>Feature engineering</li><li>PCA</li><li>K-Means</li><li>Gaussian Mixture</li><li>DBSCAN</li><li>Silhouette scores</li><li>Data storytelling</li></ul>
+                        <h4>Skills I used</h4>
+                        <ul class="skill-list">
+                            <li><strong>Data cleaning</strong> fixed missing incomes and removed extreme outliers</li>
+                            <li><strong>Feature engineering</strong> created new measures like age, total spending and campaigns accepted</li>
+                            <li><strong>PCA</strong> compressed 27 facts about each shopper into a few key dimensions</li>
+                            <li><strong>Clustering</strong> tested 8 ways to group shoppers, including K-Means, Gaussian Mixture and DBSCAN</li>
+                            <li><strong>Model evaluation</strong> used silhouette scores to judge how cleanly the groups separated</li>
+                            <li><strong>Data storytelling</strong> turned the groups into a marketing plan and a pitch deck</li>
+                        </ul>
                         <div class="btns">
                         <a class="btn" href="../files/customer-segmentation-report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
                         <a class="btn btn-ghost" href="../files/customer-segmentation-presentation.pdf" target="_blank" rel="noopener">See the presentation (PDF)</a>
@@ -70,7 +78,14 @@
                         <h3><a href="../files/foodhub-case-study.pdf" target="_blank" rel="noopener">What drives food delivery in NYC</a></h3>
                         <ul class="stats"><li>1,898 orders</li><li>178 restaurants</li></ul>
                         <p>I dug into food delivery orders from New York City restaurants to learn what people order, when, and what makes them happy, then turned it into advice for the app. Over 70% of orders came in on weekends, and 40% were never rated at all.</p>
-                        <ul class="skills"><li>Python</li><li>Exploratory analysis</li><li>Data visualization</li><li>Business recommendations</li></ul>
+                        <h4>Skills I used</h4>
+                        <ul class="skill-list">
+                            <li><strong>Python</strong> analyzed the full dataset in code</li>
+                            <li><strong>Exploratory analysis</strong> looked at each measure on its own, then at how they relate</li>
+                            <li><strong>Data visualization</strong> built boxplots, histograms and heatmaps to spot patterns</li>
+                            <li><strong>Business analysis</strong> worked out the company&rsquo;s revenue from its fee structure</li>
+                            <li><strong>Recommendations</strong> turned the findings into advice on ratings, drivers and promotions</li>
+                        </ul>
                         <div class="btns">
                         <a class="btn" href="../files/foodhub-case-study.pdf" target="_blank" rel="noopener">Read the case study (PDF)</a>
                         </div>
@@ -83,7 +98,13 @@
                         <h3><a href="../files/vintage-cars-and-bank-customers.pdf" target="_blank" rel="noopener">Three kinds of vintage cars</a></h3>
                         <ul class="stats"><li>398 cars</li><li>3 car types</li></ul>
                         <p>I took eight measurements for each car and boiled them down to a picture you can read. Three clear types showed up, from big classic power to small, fuel-efficient models, each with its own kind of buyer.</p>
-                        <ul class="skills"><li>PCA</li><li>t-SNE</li><li>Data visualization</li></ul>
+                        <h4>Skills I used</h4>
+                        <ul class="skill-list">
+                            <li><strong>Data cleaning</strong> filled in missing horsepower values</li>
+                            <li><strong>PCA</strong> found the biggest differences: power versus fuel economy, then older versus newer</li>
+                            <li><strong>t-SNE</strong> drew a map where similar cars sit together, revealing three types</li>
+                            <li><strong>Recommendations</strong> matched each type of car to the buyers most likely to want it</li>
+                        </ul>
                         <div class="btns">
                         <a class="btn" href="../files/vintage-cars-and-bank-customers.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
                         </div>
@@ -96,7 +117,14 @@
                         <h3><a href="../files/vintage-cars-and-bank-customers.pdf" target="_blank" rel="noopener">Three kinds of credit card customers</a></h3>
                         <ul class="stats"><li>660 customers</li><li>3 models compared</li></ul>
                         <p>I compared three ways of grouping a bank&rsquo;s credit card customers and found three distinct types, each with its own plan for better service, from smarter self-service to personal account managers.</p>
-                        <ul class="skills"><li>K-Means</li><li>Gaussian Mixture</li><li>K-Medoids</li><li>Correlation analysis</li></ul>
+                        <h4>Skills I used</h4>
+                        <ul class="skill-list">
+                            <li><strong>Data cleaning</strong> removed duplicate customers</li>
+                            <li><strong>Correlation analysis</strong> used a heatmap to see how credit limits, cards, visits and calls relate</li>
+                            <li><strong>Clustering</strong> compared K-Means, Gaussian Mixture and K-Medoids</li>
+                            <li><strong>Model selection</strong> chose K-Means because it gave three clearly different groups</li>
+                            <li><strong>Recommendations</strong> designed a service plan for each group</li>
+                        </ul>
                         <div class="btns">
                         <a class="btn" href="../files/vintage-cars-and-bank-customers.pdf" target="_blank" rel="noopener">Read the report (PDF, Part 2)</a>
                         </div>
@@ -108,7 +136,7 @@
         <section class="section" style="padding-top:0">
             <div class="wrap detail">
                 <h2>Beyond the coursework</h2>
-                <p>I&rsquo;ve also built programs in tech. At CareerFoundry, I built a Python data visualization course where students used LLMs to visualize neural networks, redesigned the product design course, and kept the data analytics course running strong. I also led the work of bringing AI into the coursework, so thousands of learners got to practice with the tools they&rsquo;d actually use on the job.</p>
+                <p>I&rsquo;ve also built programs in tech. At CareerFoundry, I built a <a class="text-link" href="https://careerfoundry.com/en/courses/data-visualizations-with-python/" target="_blank" rel="noopener">Python data visualization course</a> where students used LLMs to visualize neural networks, redesigned the product design course, and kept the data analytics course running strong. I also led the work of bringing AI into the coursework, so thousands of learners got to practice with the tools they&rsquo;d actually use on the job.</p>
                 <h2>Certificates</h2>
                 <ul class="creds">
                             <li><i class="fas fa-certificate"></i> Applied Data Science Program: Leveraging AI for Effective Decision Making <span>MIT Professional Education, July 2024</span></li>
