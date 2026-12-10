@@ -421,3 +421,19 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     .gallery figure:nth-child(3) img { aspect-ratio: 16 / 10; }
     .page-head { padding: 3rem 0 2rem; }
 }
+
+/* ---------- Project detail pages ---------- */
+.back { display: inline-block; margin-bottom: 1.5rem; }
+.page-head .tag { display: table; }
+.detail-img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+.detail > * { max-width: 780px; }
+.detail h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+.detail h2:first-child { margin-top: 0; }
+.detail p { font-size: 1.1rem; color: #2C4249; }
+.detail .creds { font-size: 1.05rem; }
+.detail-links { margin-top: 2.5rem; }
