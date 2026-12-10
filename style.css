@@ -239,7 +239,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 /* ---------- Project cards ---------- */
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.75rem;
 }
 
@@ -295,7 +295,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     margin-bottom: 0.9rem;
 }
 
-.card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 
 .card p { color: var(--muted); }
 
@@ -391,10 +391,6 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .site-footer .social { margin-left: 0; }
 
 /* ---------- Phones and small screens ---------- */
-@media (max-width: 1000px) and (min-width: 801px) {
-    .cards { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 800px) {
     .site-header .wrap { height: 60px; }
     nav ul { gap: 1.1rem; }
