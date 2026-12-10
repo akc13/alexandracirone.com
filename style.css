@@ -482,3 +482,4 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 @media (max-width: 800px) { .stat-grid { grid-template-columns: 1fr; } }
 .detail p + p { margin-top: 1rem; }
 .detail .btns { margin-top: 2rem; }
+.stat-head { font-size: 1.05rem; margin: 1.75rem 0 0.25rem; color: var(--ink); }
