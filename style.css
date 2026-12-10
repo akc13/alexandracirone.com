@@ -496,3 +496,31 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 
 /* Screenshots: keep the top-left corner in view when cropped */
 .img-top { object-position: left top; }
+
+/* ---------- Eutopose "What I made": causes, pathway, features ---------- */
+.detail .mini-head { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.9rem; }
+.causes { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.causes li { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.95rem; font-size: 0.92rem; font-weight: 500; }
+.causes i { color: var(--accent); }
+
+.step-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #EFEAFB; color: var(--accent); font-size: 1.05rem; flex-shrink: 0; }
+
+.detail .pathway { max-width: none; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: step; position: relative; }
+.pathway::before { content: ""; position: absolute; top: 2.3rem; left: 12%; right: 12%; border-top: 2px dashed #D6CCF3; z-index: 0; }
+.pathway li { position: relative; z-index: 1; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem 1.2rem; font-size: 0.92rem; color: var(--muted); line-height: 1.45; counter-increment: step; }
+.pathway li .step-icon { margin-bottom: 0.7rem; }
+.pathway strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 0.3rem; }
+.pathway strong::before { content: counter(step) ". "; color: var(--accent); }
+.pathway em { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--accent); background: #EFEAFB; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; vertical-align: middle; }
+.pathway li.soon { border-style: dashed; }
+
+.features { list-style: none; display: grid; gap: 0.9rem; }
+.features li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; color: var(--muted); line-height: 1.5; }
+.features .step-icon { grid-row: span 2; }
+.features strong { color: var(--ink); display: block; }
+.detail .features + p { margin-top: 1.25rem; }
+
+@media (max-width: 800px) {
+    .detail .pathway { grid-template-columns: 1fr 1fr; }
+    .pathway::before { display: none; }
+}
