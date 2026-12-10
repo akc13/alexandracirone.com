@@ -290,7 +290,9 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     font-weight: 500;
 }
 
-.creds i { color: var(--accent); margin-right: 0.35rem; }
+.creds li { display: grid; grid-template-columns: 1.4rem 1fr; line-height: 1.4; }
+.creds i { color: var(--accent); padding-top: 0.2rem; }
+.creds span { display: block; grid-column: 2; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 
 .card .more {
     margin-top: 1.1rem;
