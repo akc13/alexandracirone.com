@@ -1,185 +1,380 @@
-/* A modern reset to remove default styles and set a base font */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Helvetica', 'Arial', sans-serif; /* A clean, modern font */
+/* =========================================================
+   Alex Cirone — site styles (refreshed design)
+   Colors and fonts live in the variables below, so you can
+   change the whole look by editing just a few lines.
+   ========================================================= */
+
+:root {
+    --teal: #62C4C8;          /* Signature teal, kept from the original site */
+    --teal-deep: #2F8F94;     /* Darker teal for text and links on light backgrounds */
+    --ink: #17313A;           /* Main text color: a very dark blue-green, softer than black */
+    --muted: #5A6E73;         /* Secondary text */
+    --paper: #FAF8F4;         /* Warm off-white page background */
+    --card: #FFFFFF;          /* Card background */
+    --line: #E6E2DA;          /* Thin borders */
+    --accent: #8B6FD6;        /* The purple, softened and used only as a small accent */
+    --radius: 18px;
+    --max: 1120px;            /* Widest the content gets */
+    --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Styles for the whole page */
-html, body {
-    height: 100%; /* Makes the body fill the entire viewport height */
-    background-color: #62C4C8; /* The teal background color */
-    color: white; /* Default text color to white */
+/* A modern reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Styles for the header and navigation */
-header {
-    position: fixed; /* Fixes the header to the top of the page */
-    top: 0;
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* Keeps content centered and at a readable width */
+.wrap {
     width: 100%;
-    padding: 1.5rem 0; /* Adds some padding on the top and bottom */
-    background-color: #62C4C8; /* The teal background color */
-    z-index: 1000; /* Ensures the header is on top of other content */
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 244, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+/* On the home page the header sits on the teal and blends in */
+.home .site-header {
+    background: var(--teal);
+    border-bottom-color: transparent;
+}
+
+.site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+}
+
+.wordmark {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+.home .wordmark { color: #fff; }
 
 nav ul {
-    list-style: none; /* Removes bullet points */
-    display: flex; /* Lays out the links in a row */
-    justify-content: center; /* Centers the links horizontally */
-    gap: 2rem; /* Adds space between the navigation items */
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
 }
 
 nav a {
-    color: white;
-    text-decoration: none; /* Removes the underline */
-    font-weight: bold;
-    font-size: 1rem; /* Increased the font size */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: color 0.15s;
 }
 
-/* Styles for the main content area */
-main {
-    min-height: 100%; /* Fills the screen, but can grow (and scroll) if content is taller */
-    display: flex; /* Uses Flexbox for layout */
-    flex-direction: column; /* Stacks children vertically */
-    justify-content: center; /* Centers children vertically */
-    align-items: center; /* Centers children horizontally */
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
+
+.home nav a { color: rgba(255, 255, 255, 0.85); }
+.home nav a:hover { color: #fff; }
+
+/* Small social icons in the header (replace the old purple side bar) */
+.social {
+    display: flex;
+    gap: 0.9rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+}
+
+.home .social { border-left-color: rgba(255, 255, 255, 0.35); }
+
+.social a { font-size: 1rem; }
+
+/* ---------- Home: hero ---------- */
+.hero {
+    background: var(--teal);
+    color: #fff;
+    min-height: calc(88vh - 68px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 0 1rem; /* Adds some padding on the sides */
+    padding: 4rem 1.5rem 6rem;
 }
 
-/* Styles for the big "ALEX CIRONE" text container */
-.hero-text {
+.hero-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* Styles for "ALEX" and "CIRONE" */
-.name-part {
-    font-size: 10vw; /* Responsive font size based on viewport width */
-    font-weight: bold;
-    line-height: 1; /* Reduces the space between the lines of text */
-    text-transform: uppercase; /* Makes the text all caps */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
 }
 
-/* Styles for the horizontal line between the names */
+/* The small purple dot: one of the few places the purple appears */
+.eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+.hero-text {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* The big "ALEX" and "CIRONE" */
+.name-part {
+    font-size: clamp(4rem, 13vw, 11rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+
 .separator {
     border: 0;
-    height: 2px;
-    background-color: white;
+    height: 3px;
+    background: #fff;
     width: 100%;
-    margin: 1.5rem 0; /* Adds space above and below the line */
+    margin: 1.6rem 0;
+    border-radius: 2px;
 }
 
-/* Styles for the tagline */
 .tagline {
-    margin-top: 1.5rem; /* Adds space above the tagline */
-    font-size: 1.2rem;
-    font-weight: normal;
+    margin-top: 2.5rem;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 400;
+    opacity: 0.95;
 }
 
-/* Styles specific to the About page */
-/* Adjusts the main container on the About page */
-.about-page main {
-    height: auto;
-    padding: 8rem 2rem 4rem; /* Adds padding to make space for the header */
-    justify-content: flex-start; /* Aligns content to the top */
-}
+/* ---------- Sections ---------- */
+.section { padding: 6rem 0; }
 
-/* Styles for the content container on the About page */
-.about-container {
+.section-head {
     display: flex;
-    align-items: center; /* Vertically aligns the photo and text */
-    gap: 4rem; /* Increases space between the image and the text */
-    max-width: 1100px; /* Sets a max width for readability */
-    margin: 0 auto; /* Centers the container */
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
 }
 
-/* Styles for the profile picture on the About page */
-.profile-pic {
-    width: 400px; /* Increased the width of the photo */
-    max-width: 100%; /* Never wider than the screen */
-    height: auto; /* Keeps the photo's proportions */
-    border-radius: 15px; /* Adds rounded corners */
+.kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    margin-bottom: 0.6rem;
 }
 
-/* Styles for the text section on the About page */
-.about-text {
-    flex: 1; /* Allows the text to take up the remaining space */
-    text-align: left; /* Aligns the text to the left */
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
+
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
+
+.lede {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 44rem;
 }
 
-/* Styles for the heading on the About page */
-.about-text h1 {
-    font-size: 3rem; /* Decreased the font size */
-    margin-bottom: 1.5rem; /* Adjusted the margin */
-    line-height: 1.2;
+.text-link {
+    font-weight: 600;
+    color: var(--teal-deep);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-/* Styles for the paragraphs on the About page */
-.about-text p {
-    font-size: 1rem; /* Decreased the font size */
-    line-height: 1.6;
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Short intro on the home page */
+.intro {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.intro-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.intro p { font-size: 1.45rem; line-height: 1.5; margin-bottom: 1.5rem; }
+
+/* ---------- Project cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgba(23, 49, 58, 0.35);
+}
+
+.card-img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+    background: #EEF6F6;
+}
+
+.card-body { padding: 1.5rem 1.6rem 1.75rem; }
+
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    background: rgba(98, 196, 200, 0.15);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+}
+
+.card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+.card p { color: var(--muted); }
+
+.card .more {
+    margin-top: 1.1rem;
+    font-weight: 600;
+    color: var(--teal-deep);
+    font-size: 0.95rem;
+}
+
+/* ---------- About page ---------- */
+.about { max-width: 780px; }
+
+/* Row of photos under the bio */
+.gallery {
+    display: grid;
+    grid-template-columns: 5fr 4fr 5fr;
+    gap: 1.25rem;
+    margin-top: 4rem;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.gallery figure:nth-child(2) { margin-top: 3rem; }   /* Staggered, like a scrapbook */
+
+.gallery figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.about h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 800;
+    margin-bottom: 1.75rem;
+}
+
+.about p {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    color: #2C4249;
+}
+
+.about p:first-of-type {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+/* ---------- Projects page header ---------- */
+.page-head { padding: 5rem 0 3rem; }
+
+.page-head h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 800;
     margin-bottom: 1rem;
 }
 
-/* Styles for the vertical social media bar */
-.social-bar {
-    position: fixed; /* Fixes the position relative to the viewport */
-    left: 0; /* Aligns it to the left edge */
-    top: 50%; /* Positions the top of the bar at the vertical center */
-    transform: translateY(-50%); /* Shifts the bar up by half its height to truly center it */
-    background-color: #8A2BE2; /* The same purple as the chat box */
-    padding: 1rem 0.5rem; /* Adds some padding */
-    border-radius: 0 10px 10px 0; /* Rounds the right corners */
-    display: flex;
-    flex-direction: column; /* Stacks the icons vertically */
-    gap: 1.5rem; /* Adds space between the icons */
+/* ---------- Footer ---------- */
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-/* Styles for the icons in the social bar */
-.social-bar a {
-    color: white;
-    text-decoration: none;
-    font-size: 1.5rem;
-}
-
-/* Styles for the purple chat box */
-.chat-box {
-    position: fixed; /* Fixes the position relative to the viewport */
-    bottom: 2rem; /* 2rem from the bottom */
-    right: 2rem; /* 2rem from the right */
-    width: 50px;
-    height: 50px;
-    background-color: #8A2BE2; /* A nice shade of purple (BlueViolet) */
-    border-radius: 50%; /* Makes it a circle */
+.site-footer .wrap {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    cursor: pointer; /* Changes the cursor to a pointer on hover */
-    font-size: 1.5rem;
-    font-weight: bold;
+    gap: 1rem;
 }
 
-/* Adjustments for phones and small screens */
-@media (max-width: 768px) {
-    /* Leaves room on the left so content isn't hidden behind the purple social bar */
-    main {
-        padding: 5rem 3.5rem;
-    }
+.site-footer .social { border: 0; padding: 0; }
+.site-footer a:hover { color: var(--accent); }
 
-    /* Stacks the photo above the text instead of side by side */
-    .about-container {
-        flex-direction: column;
-        gap: 2rem;
-    }
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 800px) {
+    .site-header .wrap { height: 60px; }
+    nav ul { gap: 1.1rem; }
+    .social { display: none; }            /* Social links move to the footer on phones */
+    .site-footer .social { display: flex; }
+    .home .wordmark { visibility: hidden; } /* The big name already says it */
 
-    .about-page main {
-        padding: 6rem 1.5rem 3rem 3.5rem;
-    }
-
-    .about-text h1 {
-        font-size: 2.2rem;
-    }
+    .hero { min-height: calc(80vh - 60px); padding-bottom: 4rem; }
+    .section { padding: 4rem 0; }
+    .section-head { flex-direction: column; align-items: start; gap: 1rem; }
+    .intro, .cards { grid-template-columns: 1fr; gap: 2rem; }
+    .intro p { font-size: 1.2rem; }
+    .intro-photo { max-width: 360px; }
+    .gallery { grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
+    .gallery figure:nth-child(2) { margin-top: 0; }
+    .gallery figure:nth-child(3) { grid-column: 1 / -1; }
+    .gallery figure:nth-child(3) img { aspect-ratio: 16 / 10; }
+    .page-head { padding: 3rem 0 2rem; }
 }

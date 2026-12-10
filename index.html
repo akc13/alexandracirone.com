@@ -1,71 +1,125 @@
-<!-- This declares the document type to be HTML5 -->
 <!DOCTYPE html>
-<!-- This is the root element of the HTML page, 'lang="en"' specifies the language is English -->
 <html lang="en">
-<!-- This contains meta-information about the HTML document, which is not displayed on the page itself -->
 <head>
-    <!-- This specifies the character encoding for the document, UTF-8 is a standard that includes most characters -->
     <meta charset="UTF-8">
-    <!-- This makes the website responsive, so it looks good on different devices like phones and desktops -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- This sets the title of the page, which appears in the browser tab -->
     <title>Alex Cirone</title>
-    <!-- This links the external stylesheet to the HTML file -->
+    <!-- Inter: a clean, modern font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- This links to the Font Awesome icon library -->
+    <!-- Font Awesome icon library (for the LinkedIn and Substack icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<!-- End of the head section -->
 </head>
-<!-- This contains the visible content of the HTML document -->
-<body>
+<body class="home">
 
-    <!-- This is the header section of the page, which contains the navigation -->
-    <header>
-        <!-- This is the navigation bar -->
-        <nav>
-            <!-- This is an unordered list that will hold our navigation links -->
-            <ul>
-                <!-- This is a list item containing a link to the Home page -->
-                <li><a href="index.html">Home</a></li>
-                <!-- This is a list item containing a link to the About page -->
-                <li><a href="about.html">About</a></li>
-                <!-- This is a list item containing a link to the Projects page -->
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
-        </nav>
+    <!-- Top bar: your name on the left, pages and social links on the right -->
+    <header class="site-header">
+        <div class="wrap">
+            <a href="index.html" class="wordmark">Alex Cirone</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="social">
+                        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- This is the main content area of the page -->
     <main>
-        <!-- This is the container for the main hero text -->
-        <div class="hero-text">
-            <!-- This is the first part of the name -->
-            <span class="name-part">ALEX</span>
-            <!-- This is the decorative line -->
-            <hr class="separator" />
-            <!-- This is the second part of the name -->
-            <span class="name-part">CIRONE</span>
-        </div>
-        <!-- This is the tagline underneath the name -->
-        <p class="tagline">Grounding Learning in Connection and Impact</p>
-        
+        <!-- The big teal opening section with your name -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="eyebrow">Learning science &middot; Product &middot; AI</div>
+                <div class="hero-text">
+                    <span class="name-part">ALEX</span>
+                    <hr class="separator">
+                    <span class="name-part">CIRONE</span>
+                </div>
+                <p class="tagline">I grow programs that grow people.</p>
+            </div>
+        </section>
+
+        <!-- Short introduction with your photo -->
+        <section class="section">
+            <div class="wrap intro">
+                <img src="images/alex-profile-pic.jpg" alt="A photo of Alex Cirone" class="intro-photo">
+                <div>
+                    <div class="kicker">Hi, I&rsquo;m Alex</div>
+                    <p>I design learning that gives people real agency, and I build the AI tools that make it happen. My work sits where learning science, product building and hands-on AI development meet.</p>
+                    <a class="text-link" href="about.html">More about me &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- A preview of your projects -->
+        <section class="section" style="padding-top:0">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">Selected work</div>
+                        <h2>Things I&rsquo;ve built</h2>
+                    </div>
+                    <a class="text-link" href="projects.html">All projects &rarr;</a>
+                </div>
+                <div class="cards">
+                <a class="card" href="projects.html#ledi" id="ledi">
+                    <img class="card-img" src="images/projects/ledi.svg" alt="">
+                    <div class="card-body">
+                        <span class="tag">Curriculum design</span>
+                        <h3>LEDI curriculum</h3>
+                        <p>A learning curriculum I designed, now used in schools across four U.S. states and Germany.</p>
+                        <div class="more">Read more &rarr;</div>
+                    </div>
+                </a>
+                <a class="card" href="projects.html#eutopose" id="eutopose">
+                    <img class="card-img" src="images/projects/eutopose.svg" alt="">
+                    <div class="card-body">
+                        <span class="tag">AI product</span>
+                        <h3>Eutopose</h3>
+                        <p>An AI product I took from idea to working demo. Built with care for how AI should behave around people.</p>
+                        <div class="more">Read more &rarr;</div>
+                    </div>
+                </a>
+                <a class="card" href="projects.html#horizon" id="horizon">
+                    <img class="card-img" src="images/projects/horizon.svg" alt="">
+                    <div class="card-body">
+                        <span class="tag">Edtech tool</span>
+                        <h3>Horizon student website builder</h3>
+                        <p>A tool that let students design and publish their own websites, giving them a real audience for their work.</p>
+                        <div class="more">Read more &rarr;</div>
+                    </div>
+                </a>
+                <a class="card" href="projects.html#mit" id="mit">
+                    <img class="card-img" src="images/projects/mit.svg" alt="">
+                    <div class="card-body">
+                        <span class="tag">Data &amp; AI</span>
+                        <h3>MIT data and AI work</h3>
+                        <p>Data analysis and AI projects from my work with MIT, turning messy data into decisions.</p>
+                        <div class="more">Read more &rarr;</div>
+                    </div>
+                </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- This is the vertical social media bar -->
-    <div class="social-bar">
-        <!-- This is a link to your LinkedIn profile -->
-        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <!-- This is a link to your Substack profile, represented by a bookmark icon -->
-        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
-    </div>
+    <!-- Footer with social links -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Alex Cirone</span>
+            <div class="social">
+                <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+            </div>
+        </div>
+    </footer>
 
-    <!-- This is the purple chat box button -->
-     <!--<div class="chat-box"> -->
-        <!-- This could be an icon or text for the chat box -->
-       <!-- <span>?</span> -->
-   <!-- </div> -->
-
-<!-- End of the body section -->
 </body>
-<!-- End of the HTML document -->
 </html>

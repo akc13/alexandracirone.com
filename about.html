@@ -1,67 +1,68 @@
-<!-- This declares the document type to be HTML5 -->
 <!DOCTYPE html>
-<!-- This is the root element of the HTML page, 'lang="en"' specifies the language is English -->
 <html lang="en">
-<!-- This contains meta-information about the HTML document, which is not displayed on the page itself -->
 <head>
-    <!-- This specifies the character encoding for the document, UTF-8 is a standard that includes most characters -->
     <meta charset="UTF-8">
-    <!-- This makes the website responsive, so it looks good on different devices like phones and desktops -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- This sets the title of the page, which appears in the browser tab -->
     <title>Alex Cirone</title>
-    <!-- This links the external stylesheet to the HTML file -->
+    <!-- Inter: a clean, modern font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- This links to the Font Awesome icon library -->
+    <!-- Font Awesome icon library (for the LinkedIn and Substack icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<!-- End of the head section -->
 </head>
-<!-- This contains the visible content of the HTML document -->
 <body class="about-page">
 
-    <!-- This is the header section of the page, which contains the navigation -->
-    <header>
-        <!-- This is the navigation bar -->
-        <nav>
-            <!-- This is an unordered list that will hold our navigation links -->
-            <ul>
-                <!-- This is a list item containing a link to the Home page -->
-                <li><a href="index.html">Home</a></li>
-                <!-- This is a list item containing a link to the About page -->
-                <li><a href="about.html">About</a></li>
-                <!-- This is a list item containing a link to the Projects page -->
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
-        </nav>
+    <!-- Top bar: your name on the left, pages and social links on the right -->
+    <header class="site-header">
+        <div class="wrap">
+            <a href="index.html" class="wordmark">Alex Cirone</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="social">
+                        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- This is the main content area of the page -->
-    <main>
-        <!-- This is a container for the about page content -->
-        <div class="about-container">
-            <!-- This is the placeholder for your profile picture -->
-            <img src="images/alex-profile-pic.jpg" alt="A photo of Alex Cirone" class="profile-pic">
-            <!-- This container holds the text content -->
-            <div class="about-text">
-                <!-- This heading introduces Alex -->
-                <h1>Hi, I’m Alex.</h1>
+    <main class="section">
+        <div class="wrap about">
+            <div>
+                <div class="kicker">About</div>
+                <h1>Hi, I&rsquo;m Alex.</h1>
                 <p>I believe learning should give people real agency: the confidence and the tools to understand their world and change it. That belief has guided everything I’ve done, from classrooms to companies.</p>
                 <p>My earliest teaching was in West Philadelphia schools, and later in Title I classrooms in the Bronx and Nashville. There I saw how much potential goes untapped when teachers and students are asked to do more with far too little. I’ve spent my career since then asking one question: how do we design learning that trusts people, holds them to high expectations, and connects them to something bigger than themselves?</p>
                 <p>AI is the most powerful answer to that question I’ve ever come across, and also the easiest to get wrong. I don’t just use AI. I build with it, every day, and I think hard about how it should behave around learners. Good AI in education shouldn’t do the thinking for anyone. It should coach, ask better questions, and always leave a clear path forward. My expertise sits where learning science, product building and hands-on AI development meet. I know what makes learning stick, and I know how to build the tools that make it happen.</p>
                 <p>I’m endlessly curious, and I love all the things: data, design, music, art, civic life and the people behind all of it. Outside of work, I’m grounded by movement, animals and community.</p>
+
             </div>
+        </div>
+
+        <!-- A few more photos (placeholders for now: swap in your own pictures) -->
+        <div class="wrap gallery">
+            <figure><img src="images/about/photo-1.svg" alt=""><figcaption>In the classroom</figcaption></figure>
+            <figure><img src="images/about/photo-2.svg" alt=""><figcaption>Building with AI</figcaption></figure>
+            <figure><img src="images/about/photo-3.svg" alt=""><figcaption>Outside of work</figcaption></figure>
         </div>
     </main>
 
-    <!-- This is the vertical social media bar -->
-    <div class="social-bar">
-        <!-- This is a link to your LinkedIn profile -->
-        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <!-- This is a link to your Substack profile, represented by a bookmark icon -->
-        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
-    </div>
+    <!-- Footer with social links -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Alex Cirone</span>
+            <div class="social">
+                <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+            </div>
+        </div>
+    </footer>
 
-<!-- End of the body section -->
 </body>
-<!-- End of the HTML document -->
-</html> 
+</html>
