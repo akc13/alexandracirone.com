@@ -239,7 +239,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 /* ---------- Project cards ---------- */
 .cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.75rem;
 }
 
@@ -268,6 +268,20 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 
 .card-body { padding: 1.5rem 1.6rem 1.75rem; }
 
+/* The featured card (Eutopose): full width, image beside the text */
+.card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card.featured .card-img { width: 55%; aspect-ratio: auto; min-height: 340px; }
+.card.featured .card-body { flex: 1; align-self: center; padding: 2.5rem; }
+.card.featured h3 { font-size: 2rem; }
+.card.featured p { font-size: 1.05rem; }
+.card.featured .tag { color: #fff; background: var(--accent); }
+
 .tag {
     display: inline-block;
     font-size: 0.75rem;
@@ -281,7 +295,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     margin-bottom: 0.9rem;
 }
 
-.card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 
 .card p { color: var(--muted); }
 
@@ -377,6 +391,10 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .site-footer .social { margin-left: 0; }
 
 /* ---------- Phones and small screens ---------- */
+@media (max-width: 1000px) and (min-width: 801px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 800px) {
     .site-header .wrap { height: 60px; }
     nav ul { gap: 1.1rem; }
@@ -387,6 +405,10 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     .section { padding: 4rem 0; }
     .section-head { flex-direction: column; align-items: start; gap: 1rem; }
     .intro, .cards { grid-template-columns: 1fr; gap: 2rem; }
+    .card.featured { flex-direction: column; }
+    .card.featured .card-img { width: 100%; min-height: 0; aspect-ratio: 16 / 10; }
+    .card.featured .card-body { padding: 1.5rem 1.6rem 1.75rem; }
+    .card.featured h3 { font-size: 1.6rem; }
     .intro p { font-size: 1.2rem; }
     .intro-photo { max-width: 360px; }
     .gallery { grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
