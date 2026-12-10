@@ -11,7 +11,6 @@ html, body {
     height: 100%; /* Makes the body fill the entire viewport height */
     background-color: #62C4C8; /* The teal background color */
     color: white; /* Default text color to white */
-    overflow: hidden; /* Prevents scrollbars from appearing */
 }
 
 /* Styles for the header and navigation */
@@ -40,7 +39,7 @@ nav a {
 
 /* Styles for the main content area */
 main {
-    height: 100%;
+    min-height: 100%; /* Fills the screen, but can grow (and scroll) if content is taller */
     display: flex; /* Uses Flexbox for layout */
     flex-direction: column; /* Stacks children vertically */
     justify-content: center; /* Centers children vertically */
@@ -81,10 +80,6 @@ main {
 }
 
 /* Styles specific to the About page */
-body.about-page {
-    overflow: auto; /* Allow scrolling on the about page */
-}
-
 /* Adjusts the main container on the About page */
 .about-page main {
     height: auto;
@@ -104,6 +99,8 @@ body.about-page {
 /* Styles for the profile picture on the About page */
 .profile-pic {
     width: 400px; /* Increased the width of the photo */
+    max-width: 100%; /* Never wider than the screen */
+    height: auto; /* Keeps the photo's proportions */
     border-radius: 15px; /* Adds rounded corners */
 }
 
@@ -163,4 +160,26 @@ body.about-page {
     cursor: pointer; /* Changes the cursor to a pointer on hover */
     font-size: 1.5rem;
     font-weight: bold;
-} 
+}
+
+/* Adjustments for phones and small screens */
+@media (max-width: 768px) {
+    /* Leaves room on the left so content isn't hidden behind the purple social bar */
+    main {
+        padding: 5rem 3.5rem;
+    }
+
+    /* Stacks the photo above the text instead of side by side */
+    .about-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .about-page main {
+        padding: 6rem 1.5rem 3rem 3.5rem;
+    }
+
+    .about-text h1 {
+        font-size: 2.2rem;
+    }
+}
