@@ -535,3 +535,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .img-faces { object-position: center 20%; }
 .detail .pathway { margin-bottom: 1.25rem; }
 .cover figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: var(--muted); }
+.detail .did-list { max-width: none; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+.did-list li { display: flex; gap: 0.6rem; align-items: baseline; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; font-size: 0.93rem; }
+.did-list i { color: var(--accent); }
+@media (max-width: 800px) { .detail .did-list { grid-template-columns: 1fr; } }
