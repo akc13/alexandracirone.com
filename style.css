@@ -591,3 +591,4 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 
 /* Purple period after the name, matching the Substack banner */
 .dot { color: var(--accent); }
+.name-part .dot { font-size: 0.6em; }
