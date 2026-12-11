@@ -560,3 +560,13 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     .mosaic figure, .mosaic figure.wide { grid-column: span 1; }
     .mosaic figure.wide { grid-column: span 2; }
 }
+
+/* Civics camp builders on the Mini Programs page */
+.camps { padding-top: 3rem; padding-bottom: 1rem; }
+.camps h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+.camps-lede { max-width: 780px; font-size: 1.1rem; color: #2C4249; margin-bottom: 1.75rem; }
+.camps .card:hover { transform: none; box-shadow: none; }
+.camps .btns { margin-top: 1.25rem; }
+.camp-mats { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.7; }
+.camp-mats a { color: var(--teal-deep); font-weight: 600; }
+@media (max-width: 800px) { .camps .cards { grid-template-columns: 1fr; } }
