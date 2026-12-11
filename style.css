@@ -588,3 +588,6 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .arc li { counter-increment: arc; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem 1.1rem 4rem; color: var(--muted); line-height: 1.55; }
 .arc li::before { content: counter(arc); position: absolute; left: 1.1rem; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--teal-deep); color: #fff; font-weight: 700; display: grid; place-items: center; }
 .arc strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 0.2rem; }
+
+/* Purple period after the name, matching the Substack banner */
+.dot { color: var(--accent); }
