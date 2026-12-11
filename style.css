@@ -532,3 +532,5 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .contact p { color: var(--muted); }
 .contact .btn i { margin-right: 0.45rem; }
 .contact .btn { padding: 0.8rem 1.3rem; font-size: 0.95rem; }
+.img-faces { object-position: center 20%; }
+.detail .pathway { margin-bottom: 1.25rem; }
