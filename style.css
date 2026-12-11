@@ -570,3 +570,12 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .camp-mats { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.7; }
 .camp-mats a { color: var(--teal-deep); font-weight: 600; }
 @media (max-width: 800px) { .camps .cards { grid-template-columns: 1fr; } }
+
+/* Photo rows that keep each photo's own shape: every photo in a row is the same height */
+.detail .photo-rows { max-width: none; display: grid; gap: 1.25rem; margin: 1rem 0 0.5rem; }
+.jrow { display: flex; gap: 1.25rem; align-items: flex-start; }
+.jrow figure { min-width: 0; }
+.jrow img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.jrow figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.detail-img.full { max-height: none; height: auto; }
+@media (max-width: 800px) { .jrow { flex-wrap: wrap; } .jrow figure { flex: 1 1 100% !important; } }
