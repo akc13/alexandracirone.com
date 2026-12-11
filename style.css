@@ -164,3 +164,58 @@ body.about-page {
     font-size: 1.5rem;
     font-weight: bold;
 } 
+/* Styles for the Projects page */
+body.projects-page {
+    overflow: auto; /* Allow scrolling on the projects page */
+}
+
+.projects-page main {
+    height: auto;
+    padding: 8rem 2rem 4rem; /* Makes space for the fixed header */
+    justify-content: flex-start;
+}
+
+.projects-page h1 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+/* The list of project cards */
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 700px;
+    width: 100%;
+}
+
+/* One project card: the whole card is a link */
+.project-card {
+    display: block;
+    text-align: left;
+    color: white;
+    text-decoration: none;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 1.75rem 2rem;
+    transition: background-color 0.2s;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.project-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-card p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.project-link {
+    font-weight: bold;
+}
