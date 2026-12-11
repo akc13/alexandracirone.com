@@ -539,3 +539,16 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .did-list li { display: flex; gap: 0.6rem; align-items: baseline; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; font-size: 0.93rem; }
 .did-list i { color: var(--accent); }
 @media (max-width: 800px) { .detail .did-list { grid-template-columns: 1fr; } }
+
+/* ---------- Card color accents (pulled from the illustration palette) ---------- */
+.card[class*="accent-"] { background: var(--tint); }
+.card[class*="accent-"] .card-body { background: var(--tint); border-top: 4px solid var(--pop); }
+.card[class*="accent-"] .tag { background: #fff; color: var(--ink-pop); }
+.card[class*="accent-"] .more { color: var(--ink-pop); }
+.card.wide[class*="accent-"] .card-body { border-top: none; border-left: 4px solid var(--pop); }
+.accent-gold     { --pop: #E9A23B; --tint: #FDF4E6; --ink-pop: #94560A; }
+.accent-coral    { --pop: #E58A6B; --tint: #FCEEE8; --ink-pop: #A4452A; }
+.accent-lavender { --pop: #A893E6; --tint: #F3EFFC; --ink-pop: #5B3FB0; }
+.accent-teal     { --pop: #62C4C8; --tint: #EAF6F6; --ink-pop: #1F7378; }
+.accent-yellow   { --pop: #F2C94C; --tint: #FEF8E3; --ink-pop: #7F620A; }
+@media (max-width: 800px) { .card.wide[class*="accent-"] .card-body { border-left: none; border-top: 4px solid var(--pop); } }
