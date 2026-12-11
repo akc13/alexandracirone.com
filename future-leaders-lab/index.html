@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Future Leaders Lab · Demo</title>
+<meta name="claude:search" content="An interactive demo of a kid-friendly webpage builder from a one-day civics camp. Visitors pick a leadership shape, write a short bill, design its page, and edit real HTML and CSS in a Code Lab with missions. Saved pages join a pretend class gallery with votes. Bright, rounded, classroom style.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="css">
+/* Layout: brand bar, step rail, then a two-pane workbench (kid's controls left, live page right) that stacks on narrow screens. */
+:root {
+  --bg: #F2F7FA;
+  --surface: #FFFFFF;
+  --sunk: #E8F1F4;
+  --ink: #142A4C;
+  --muted: #56677F;
+  --line: #D3E0E8;
+  --teal: #12807A;
+  --teal-soft: #DCF0EE;
+  --coral: #DE4F3C;
+  --coral-soft: #FCE6E2;
+  --sun: #F5C23E;
+  --sun-soft: #FFF3D2;
+  --code-bg: #142A4C;
+  --code-ink: #F2F7FA;
+  --ok: #1E8A4C;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1829; --surface: #15243A; --sunk: #1B2E48; --ink: #EAF1F8; --muted: #A2B3C8; --line: #2A3E5A;
+    --teal: #43C2B8; --teal-soft: #173B44; --coral: #FF7B66; --coral-soft: #3D2229; --sun: #F5C23E; --sun-soft: #3A3220;
+    --code-bg: #081120; --code-ink: #EAF1F8; --ok: #5BD08C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1829; --surface: #15243A; --sunk: #1B2E48; --ink: #EAF1F8; --muted: #A2B3C8; --line: #2A3E5A;
+  --teal: #43C2B8; --teal-soft: #173B44; --coral: #FF7B66; --coral-soft: #3D2229; --sun: #F5C23E; --sun-soft: #3A3220;
+  --code-bg: #081120; --code-ink: #EAF1F8; --ok: #5BD08C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1440px; margin: 0 auto; }
+
+/* Top bar */
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand svg { flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+html { color-scheme: light; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+.demo-bar { background: var(--sun); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.demo-bar .wrap { padding-top: 9px; padding-bottom: 9px; }
+.demo-reset { font: inherit; font-weight: 700; background: none; border: 0; padding: 2px 0; margin: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.credit { margin-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.credit .wrap { padding-top: 16px; padding-bottom: 22px; text-align: center; }
+.credit a { color: var(--teal); font-weight: 600; }
+.credit .mats { margin-bottom: 10px; line-height: 1.8; }
+.credit .mats b { color: var(--ink, inherit); font-weight: 600; }
+.brand-kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--ink); }
+.brand-name em { font-style: normal; color: var(--coral); }
+.nav { margin-left: auto; display: flex; gap: 6px; background: var(--sunk); padding: 4px; border-radius: 999px; }
+.nav button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 600; color: var(--muted); }
+.nav button[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(20,42,76,.15); }
+
+/* Steps */
+.steps { display: flex; gap: 8px; padding-block: 14px; overflow-x: auto; }
+.step-btn { flex: 1 0 auto; display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 16px 6px 6px; text-align: left; }
+.step-btn .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); font-family: var(--font-display); font-weight: 800; font-size: 18px; flex: none; }
+.step-btn .lbl { display: flex; flex-direction: column; line-height: 1.15; }
+.step-btn .lbl b { font-weight: 600; }
+.step-btn .lbl small { color: var(--muted); font-size: 12px; }
+.step-btn[aria-current="step"] { border-color: var(--teal); background: var(--teal-soft); }
+.step-btn[aria-current="step"] .num { background: var(--teal); color: #fff; }
+.step-btn.done .num { background: var(--sun); color: #142A4C; }
+
+/* Workbench */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; padding-bottom: 40px; align-items: start; }
+.bench.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .bench, .bench.wide { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.panel h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.05; margin: 0; text-wrap: balance; }
+.panel .lead { margin: -8px 0 0; color: var(--muted); max-width: 60ch; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .label { font-weight: 600; }
+.field .hint { font-size: 13px; color: var(--muted); }
+input[type="text"], textarea.txt { width: 100%; border: 2px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 17px; }
+textarea.txt { resize: vertical; min-height: 64px; }
+input[type="text"]:focus, textarea.txt:focus { border-color: var(--teal); outline: none; background: var(--surface); }
+.row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.sentence { background: var(--sun-soft); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.sentence .stem { font-weight: 600; }
+.sentence .stem span { color: var(--coral); }
+
+.pager { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 600; background: var(--sunk); color: var(--ink); }
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.coral { background: var(--coral); color: #fff; }
+.btn.ghost { background: transparent; border: 2px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.small { padding: 7px 14px; font-size: 14px; }
+
+/* Shape tiles */
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shape { border: 2px solid var(--line); background: var(--bg); border-radius: var(--radius); padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.shape .sym { font-size: 34px; line-height: 1.1; color: var(--teal); }
+.shape b { font-weight: 600; font-size: 15px; }
+.shape[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); }
+.shape[aria-pressed="true"] .sym { color: var(--coral); }
+.power { border-left: 5px solid var(--coral); background: var(--coral-soft); padding: 12px 14px; border-radius: 0 12px 12px 0; }
+.power p { margin: 2px 0; }
+
+/* Pictures, colors, stickers */
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.scene { border: 3px solid transparent; border-radius: 14px; padding: 0; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.scene .art { height: 64px; display: flex; align-items: center; justify-content: center; font-size: 26px; gap: 2px; }
+.scene span.nm { font-size: 13px; font-weight: 600; padding: 5px 4px; }
+.scene[aria-pressed="true"] { border-color: var(--coral); }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.theme { border: 3px solid var(--line); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.theme .sw { display: flex; height: 30px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,.12); }
+.theme .sw i { flex: 1; }
+.theme b { font-weight: 600; font-size: 14px; }
+.theme[aria-pressed="true"] { border-color: var(--coral); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; padding: 8px; border: 2px dashed var(--line); border-radius: 14px; align-items: center; }
+.tray .empty { color: var(--muted); font-size: 14px; padding-left: 4px; }
+.tray button { font-size: 28px; border: 0; background: var(--sunk); border-radius: 10px; width: 44px; height: 44px; }
+.emoji-cat { display: flex; flex-direction: column; gap: 4px; }
+.emoji-cat .label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.emoji-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.emoji-row button { font-size: 26px; width: 44px; height: 44px; border: 2px solid transparent; border-radius: 10px; background: transparent; }
+.emoji-row button:hover { background: var(--sunk); }
+.emoji-row button[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); }
+.sub { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin: 0; }
+
+/* Code lab */
+.missions { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.mission { display: flex; gap: 10px; align-items: flex-start; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.mission .check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-top: 2px; }
+.mission.done { border-color: var(--ok); }
+.mission.done .check { background: var(--ok); border-color: var(--ok); color: #fff; }
+.mission b { display: block; font-weight: 600; }
+.mission small { color: var(--muted); font-size: 13px; display: block; }
+.mission code, .tip code { font-family: var(--font-code); font-size: 13px; background: var(--sunk); padding: 1px 5px; border-radius: 5px; }
+.mission .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--coral); font-weight: 700; }
+.editor { border-radius: 16px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--line); }
+.editor-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: var(--code-ink); font-family: var(--font-code); font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.12); flex-wrap: wrap; }
+.editor-bar .spacer { flex: 1; }
+.editor textarea { display: block; width: 100%; min-height: 460px; border: 0; resize: vertical; background: var(--code-bg); color: var(--code-ink); font-family: var(--font-code); font-size: 15px; line-height: 1.6; padding: 14px 16px; tab-size: 2; white-space: pre; overflow: auto; }
+.editor textarea:focus { outline: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px 4px 4px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-code); font-size: 13px; }
+.chip i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+.tip { background: var(--sun-soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.tip p { margin: 4px 0; }
+.notice { background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.notice p { margin: 0; flex: 1 1 220px; }
+.confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--coral-soft); border-radius: 12px; padding: 8px 12px; }
+
+/* Preview */
+.preview { position: sticky; top: 12px; min-width: 0; }
+.browser { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(20,42,76,.45); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--sunk); }
+.browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.browser-bar i:nth-child(1) { background: var(--coral); } .browser-bar i:nth-child(2) { background: var(--sun); } .browser-bar i:nth-child(3) { background: var(--teal); }
+.browser-bar .url { margin-left: 8px; font-family: var(--font-code); font-size: 12px; color: var(--muted); background: var(--surface); padding: 3px 10px; border-radius: 999px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser iframe { display: block; width: 100%; border: 0; height: max(480px, calc(100vh - 220px)); background: #fff; }
+.preview-note { font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+
+/* Publish */
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checklist li { display: flex; gap: 10px; align-items: center; }
+.checklist .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.checklist .yes { background: var(--ok); color: #fff; }
+.checklist .no { background: var(--sunk); color: var(--muted); border: 2px solid var(--line); }
+.saved-card { border: 2px solid var(--teal); background: var(--teal-soft); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.saved-card .code { font-family: var(--font-code); font-size: 22px; font-weight: 600; letter-spacing: .02em; user-select: all; }
+.status { font-size: 14px; color: var(--muted); margin: 0; }
+.status.err { color: var(--coral); }
+
+/* Gallery */
+.gallery-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-block: 22px 14px; }
+.gallery-head h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1; margin: 0; }
+.gallery-head p { margin: 4px 0 0; color: var(--muted); }
+.gallery-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding-bottom: 30px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.card .thumb { height: 190px; overflow: hidden; position: relative; background: #fff; border-bottom: 1px solid var(--line); cursor: pointer; }
+.card .thumb iframe { width: 1100px; height: 700px; border: 0; transform: translateX(-50%) scale(.33); transform-origin: 50% 0; pointer-events: none; position: absolute; left: 50%; top: 0; }
+.card .thumb .fit { position: absolute; inset: 0; }
+.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card .who { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card .who b { font-family: var(--font-display); font-size: 20px; }
+.card .who .syms { color: var(--coral); font-size: 18px; }
+.card .bill { margin: 0; font-weight: 500; text-wrap: balance; }
+.card .meta { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.teacher { background: var(--sun-soft); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.teacher h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
+.teacher p { margin: 0; max-width: 75ch; }
+.empty-state { border: 2px dashed var(--line); border-radius: 20px; padding: 40px 20px; text-align: center; color: var(--muted); }
+.empty-state b { display: block; font-family: var(--font-display); font-size: 24px; color: var(--ink); }
+
+/* Single page / share view */
+.viewbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-block: 12px; }
+.viewbar .title { min-width: 0; flex: 1 1 240px; }
+.viewbar .title b { font-family: var(--font-display); font-size: 22px; display: block; line-height: 1.1; }
+.viewbar .title span { color: var(--muted); font-size: 14px; }
+.vote { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 14px; }
+.vote .n { font-family: var(--font-display); font-size: 24px; font-weight: 800; min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.vote button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--sunk); font-size: 20px; font-weight: 700; }
+.vote button.plus { background: var(--teal); color: #fff; }
+.pageframe { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 30px; }
+.pageframe iframe { display: block; width: 100%; border: 0; min-height: 600px; }
+.missing { padding: 60px 20px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .mission.done .check { animation: pop .35s ease; } @keyframes pop { 50% { transform: scale(1.3); } } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="published-pages">[]</script>
+<script id="appjs">
+(function () {
+  "use strict";
+  var FONTS_HREF = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap";
+  var SC = "<" + "/script>";
+
+  var SHAPES = {
+    star: { sym: "★", name: "The Dreamer", short: "Dreamer", power: "I have big ideas, and I get other kids excited too!", challenge: "Pick one big idea and draw three small steps to make it happen." },
+    triangle: { sym: "▲", name: "The Coach", short: "Coach", power: "I help others get better, and I don't give up on people.", challenge: "When a friend needs help, give a hint instead of the answer." },
+    circle: { sym: "●", name: "The Team Builder", short: "Team Builder", power: "I bring everyone together and help the group choose.", challenge: "When your group can't decide, help them vote and pick quickly." },
+    square: { sym: "■", name: "The Planner", short: "Planner", power: "I make a plan and stick to it, so everyone knows what to do.", challenge: "Let a friend choose how to do one part of a job." },
+    heart: { sym: "♥", name: "The Kind Helper", short: "Kind Helper", power: "I make sure no one is left out.", challenge: "Share one of your own ideas out loud with your group." },
+    arrow: { sym: "➤", name: "The Go-Getter", short: "Go-Getter", power: "I jump in first. I am brave and I try hard.", challenge: "Before you jump in, tell your group your plan." }
+  };
+  var SHAPE_ORDER = ["star", "triangle", "circle", "square", "heart", "arrow"];
+
+  var SCENES = {
+    playground: { name: "Playground", sky: "skyblue, lightgreen", pics: ["🛝", "🌳", "⚽", "☀️"] },
+    school: { name: "School", sky: "lightskyblue, wheat", pics: ["🏫", "📚", "✏️", "🍎"] },
+    park: { name: "Park", sky: "skyblue, yellowgreen", pics: ["🌳", "🌷", "🐿️", "🌳"] },
+    city: { name: "City", sky: "lightsteelblue, lavender", pics: ["🏙️", "🚌", "🚦", "🏢"] },
+    ocean: { name: "Ocean", sky: "deepskyblue, mediumturquoise", pics: ["🌊", "🐠", "🐢", "🐳"] },
+    garden: { name: "Garden", sky: "lightcyan, palegreen", pics: ["🌻", "🥕", "🐝", "🌱"] },
+    library: { name: "Library", sky: "bisque, peachpuff", pics: ["📚", "📖", "💡", "🖍️"] },
+    earth: { name: "Planet Earth", sky: "midnightblue, mediumpurple", pics: ["🌍", "⭐", "🌙", "✨"] },
+    sports: { name: "Sports", sky: "lightskyblue, mediumseagreen", pics: ["🏀", "⚽", "🏆", "👟"] },
+    food: { name: "Food", sky: "lightyellow, lightsalmon", pics: ["🍎", "🥪", "🥕", "🥛"] },
+    animals: { name: "Animals", sky: "lightgreen, khaki", pics: ["🐶", "🐱", "🐾", "🏠"] },
+    community: { name: "Neighbors", sky: "lightpink, lightskyblue", pics: ["🏘️", "🤝", "❤️", "🏡"] },
+    voting: { name: "Voting", sky: "aliceblue, lightcoral", pics: ["🗳️", "🏛️", "🇺🇸", "✅"] }
+  };
+
+  var THEMES = {
+    sunrise: { name: "Sunrise", bg: "lightyellow", words: "midnightblue", title: "navy", heading: "tomato", border: "orange" },
+    ocean: { name: "Ocean", bg: "aliceblue", words: "midnightblue", title: "teal", heading: "steelblue", border: "lightskyblue" },
+    garden: { name: "Garden", bg: "honeydew", words: "darkgreen", title: "darkgreen", heading: "seagreen", border: "mediumseagreen" },
+    galaxy: { name: "Galaxy", bg: "midnightblue", words: "white", title: "gold", heading: "mediumpurple", border: "mediumpurple" },
+    lemonade: { name: "Lemonade", bg: "lemonchiffon", words: "darkslategray", title: "darkorange", heading: "hotpink", border: "hotpink" },
+    firetruck: { name: "Firetruck", bg: "mistyrose", words: "maroon", title: "firebrick", heading: "crimson", border: "salmon" }
+  };
+
+  var EMOJIS = [
+    ["Nature", ["🌳", "🌻", "🌱", "🌈", "☀️", "🌧️", "🍃", "🌊", "🌎", "♻️"]],
+    ["Animals", ["🐶", "🐱", "🐢", "🐝", "🦋", "🐦", "🐠", "🐼", "🦁", "🐾"]],
+    ["School", ["📚", "✏️", "🏫", "🎒", "🖍️", "🧪", "💻", "🎨", "🎵", "📏"]],
+    ["Town", ["🏘️", "🚌", "🚲", "🚦", "🏥", "🚒", "🏛️", "🛝", "🏀", "⚽"]],
+    ["Food", ["🍎", "🥕", "🥪", "🍕", "🥛", "💧", "🍌", "🥦", "🍪", "🌽"]],
+    ["Feelings", ["❤️", "😊", "🤝", "🙌", "💪", "⭐", "✨", "🎉", "🌟", "💡"]]
+  ];
+  var MAX_EMOJI = 8;
+
+  var COLOR_CHIPS = ["lightyellow", "lightpink", "lavender", "aliceblue", "honeydew", "mistyrose", "navy", "teal", "tomato", "hotpink", "purple", "gold", "orange", "limegreen", "crimson", "black"];
+
+  var STEPS = [
+    { key: "badge", label: "My badge", time: "5 min" },
+    { key: "bill", label: "My bill", time: "12 min" },
+    { key: "pop", label: "Make it pop", time: "8 min" },
+    { key: "code", label: "Code Lab", time: "15 min" },
+    { key: "publish", label: "Publish", time: "5 min" }
+  ];
+
+  var MISSIONS = [
+    { id: "page", tag: "Mission 1", title: "Change the page color", how: "Find <code>body</code>. Change the color after <code>background:</code>" },
+    { id: "titleColor", tag: "Mission 2", title: "Change your title color", how: "Find <code>h1</code>. Change the color after <code>color:</code>" },
+    { id: "titleSize", tag: "Mission 3", title: "Make your title bigger or smaller", how: "In <code>h1</code>, change <code>44px</code> to a new number, like <code>60px</code>" },
+    { id: "words", tag: "Mission 4", title: "Change some words", how: "Find words between tags, like <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>. Type new ones." },
+    { id: "boxes", tag: "Mission 5", title: "Restyle your boxes", how: "In <code>.box</code>, change <code>border-radius</code> or the border color" },
+    { id: "sky", tag: "Bonus", title: "Paint a new sky", how: "In <code>.banner</code>, change the two colors inside <code>linear-gradient( )</code>" },
+    { id: "emojiTitle", tag: "Bonus", title: "Put an emoji in your title", how: "Copy an emoji from your page and paste it inside <code>&lt;h1&gt;</code>" }
+  ];
+
+  var BLANK = {
+    name: "", shapes: [], billTitle: "", problem: "", idea: "", fact: "", who: "", how: "", why: "", help: "", leaderBy: "", anthem: "",
+    emojis: [], scene: "playground", theme: "sunrise"
+  };
+
+  var DRAFT_KEY = "fll-draft-v1";
+  var state = {
+    step: 0,
+    form: clone(BLANK),
+    code: null, origCode: null, needsUpdate: false,
+    missions: {},
+    pageId: null, savedAt: null,
+    confirm: null
+  };
+
+  var pages = [];
+  try { pages = JSON.parse(document.getElementById("published-pages").textContent || "[]") || []; } catch (e) { pages = []; }
+  var live = false;
+  var db = null, userNs = null, artNs = null, dlNs = null;
+  var canWrite = null, canEdit = false;
+  var capsReady = false;
+  var galleryConfirm = null;
+  var publishMsg = "";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.form) {
+        state.form = Object.assign(clone(BLANK), d.form);
+        state.code = d.code || null; state.origCode = d.origCode || null;
+        state.missions = d.missions || {}; state.pageId = d.pageId || null; state.savedAt = d.savedAt || null;
+        state.step = Math.min(Math.max(d.step || 0, 0), STEPS.length - 1);
+        state.needsUpdate = !!d.needsUpdate;
+      }
+    } catch (e) { }
+  }
+  var draftTimer = null;
+  function saveDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ form: state.form, code: state.code, origCode: state.origCode, missions: state.missions, pageId: state.pageId, savedAt: state.savedAt, step: state.step, needsUpdate: state.needsUpdate }));
+      } catch (e) { }
+    }, 300);
+  }
+
+  /* ---------- Kid page code generation ---------- */
+  function shapeNames(shapes) {
+    return shapes.filter(function (s) { return SHAPES[s]; }).map(function (s) { return SHAPES[s].short; });
+  }
+  function leaderPhrase(shapes) {
+    var n = shapeNames(shapes);
+    if (!n.length) return "a leader";
+    return n.map(function (x) { return "a " + x; }).join(" and ");
+  }
+  function genStyle(f) {
+    var t = THEMES[f.theme] || THEMES.sunrise, s = SCENES[f.scene] || SCENES.playground;
+    return "<style>\n" +
+      "  /* 🎨 MISSION 1: the PAGE color */\n" +
+      "  body {\n    background: " + t.bg + ";\n    color: " + t.words + ";\n  }\n\n" +
+      "  /* 🎨 MISSION 2 and 3: your TITLE color and size */\n" +
+      "  h1 {\n    color: " + t.title + ";\n    font-size: 44px;\n  }\n\n" +
+      "  /* 🖍️ the color of your small headings */\n" +
+      "  h2 {\n    color: " + t.heading + ";\n  }\n\n" +
+      "  /* 📦 MISSION 5: your boxes */\n" +
+      "  .box {\n    background: white;\n    border: 4px solid " + t.border + ";\n    border-radius: 20px;\n  }\n\n" +
+      "  /* 🌄 BONUS: your picture's sky colors */\n" +
+      "  .banner {\n    background: linear-gradient(" + s.sky + ");\n  }\n" +
+      "</style>";
+  }
+  function para(v, fallback) {
+    v = (v || "").trim();
+    return v ? "    <p>" + esc(v) + "</p>" : "    <p class=\"todo\">" + fallback + "</p>";
+  }
+  function genBody(f) {
+    var s = SCENES[f.scene] || SCENES.playground;
+    var name = (f.name || "").trim() || "Your Name";
+    var title = (f.billTitle || "").trim() || "My Bill's Title";
+    var shapes = f.shapes.filter(function (k) { return SHAPES[k]; });
+    var out = [];
+    out.push("<" + "!-- ✏️ MISSION 4: change the words between the tags -->");
+    out.push("<div class=\"banner\">");
+    (f.emojis.length ? f.emojis : s.pics).forEach(function (p) { out.push("  <span class=\"pic\">" + p + "</span>"); });
+    out.push("</div>", "");
+    out.push("<h1>" + esc(title) + "</h1>");
+    out.push("<p class=\"by\">A bill by " + esc(name) + "</p>");
+    out.push("");
+    if (shapes.length) {
+      shapes.forEach(function (k) {
+        var sh = SHAPES[k];
+        out.push("<div class=\"box badge\">");
+        out.push("  <span class=\"shape\">" + sh.sym + "</span>");
+        out.push("  <div>");
+        out.push("    <h2>I am " + sh.name + "</h2>");
+        out.push("    <p>" + esc(sh.power) + "</p>");
+        out.push("  </div>");
+        out.push("</div>");
+      });
+    } else {
+      out.push("<div class=\"box badge\">");
+      out.push("  <span class=\"shape\">?</span>");
+      out.push("  <div>");
+      out.push("    <h2>My leader badge</h2>");
+      out.push("    <p class=\"todo\">Pick your shape in Step 1!</p>");
+      out.push("  </div>");
+      out.push("</div>");
+    }
+    out.push("");
+    out.push("<div class=\"box\">");
+    out.push("  <h2>📝 My bill in one sentence</h2>");
+    out.push(para(f.idea, "Write this in Step 2!").replace(/^    /, "  "));
+    out.push("</div>", "");
+    out.push("<div class=\"grid\">");
+    [["🔍 The problem", f.problem], ["📊 A fact that supports my bill", f.fact], ["⚙️ How it works", f.how], ["🤝 Who it helps", f.who]].forEach(function (pair) {
+      out.push("  <div class=\"box\">");
+      out.push("    <h2>" + pair[0] + "</h2>");
+      out.push(para(pair[1], "Write this in Step 2!"));
+      out.push("  </div>");
+    });
+    out.push("</div>", "");
+    out.push("<div class=\"box\">");
+    out.push("  <h2>⭐ Why my bill is important</h2>");
+    out.push(para(f.why, "Write this in Step 2!").replace(/^    /, "  "));
+    out.push("</div>", "");
+    out.push("<div class=\"box\">");
+    out.push("  <h2>🙋 How you can help</h2>");
+    out.push(para(f.help, "Write this in Step 2!").replace(/^    /, "  "));
+    out.push("</div>", "");
+    if ((f.anthem || "").trim()) {
+      out.push("<div class=\"box\">");
+      out.push("  <h2>🎵 From my anthem</h2>");
+      out.push("  <p class=\"anthem\">" + esc(f.anthem.trim()) + "</p>");
+      out.push("</div>", "");
+    }
+    out.push("<div class=\"box leader\">");
+    out.push("  <p>Because I am " + esc(leaderPhrase(shapes)) + ", I can help this bill happen by " + ((f.leaderBy || "").trim() ? esc(f.leaderBy.trim()) : "<span class=\"todo\">…finish this in Step 2</span>") + "</p>");
+    out.push("</div>");
+    return out.join("\n");
+  }
+  function genCode(f) { return genStyle(f) + "\n\n" + genBody(f) + "\n"; }
+  function splitStyle(code) {
+    var m = code.match(/<style[\s\S]*?<\/style>/i);
+    return m ? { style: m[0], rest: code.replace(m[0], "") } : { style: "", rest: code };
+  }
+  function currentCode() { return state.code != null ? state.code : genCode(state.form); }
+
+  var BASE_CSS = "*{box-sizing:border-box}body{margin:0;padding:22px 18px 30px;font-family:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;font-size:17px;color:#1d2433;background:#fff}" +
+    ".page{max-width:780px;margin:0 auto}" +
+    ".banner{border-radius:24px;min-height:160px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-evenly;font-size:clamp(40px,8vw,72px);padding:16px;overflow:hidden;background:#cfe8f5}" +
+    ".banner .pic{display:inline-block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}.banner .pic:nth-child(2n){transform:translateY(14px) rotate(-7deg)}.banner .pic:nth-child(3n){transform:translateY(-8px) rotate(6deg)}" +
+    "h1{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;line-height:1.05;margin:22px 0 4px;text-wrap:balance;font-weight:800}" +
+    ".by{margin:0 0 6px;font-weight:600;font-size:18px}.stickers{font-size:34px;letter-spacing:6px;margin:4px 0 12px;line-height:1.3}" +
+    ".box{color:#1d2433;padding:16px 20px;margin:0 0 14px;background:#fff;border:4px solid #8fc9c4;border-radius:20px;min-width:0;overflow-wrap:anywhere}" +
+    ".badge{display:flex;gap:16px;align-items:center}.badge .shape{font-size:40px;line-height:1;width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f3f3f3}" +
+    "h2{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;margin:0 0 4px;font-size:23px;line-height:1.15}.box p{margin:0}" +
+    ".grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}" +
+    ".leader p{font-size:20px;font-weight:600}.anthem{font-style:italic;font-size:19px}" +
+    ".todo{opacity:.5;font-style:italic}" +
+    ".made{margin-top:22px;font-size:13px;opacity:.75;text-align:center}";
+
+  function wrapPage(code, meta) {
+    var name = (meta && meta.name) || "";
+    var title = (meta && meta.billTitle) || "My bill";
+    return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+      "<title>" + esc(title) + (name ? " · " + esc(name) : "") + "</title>" +
+      "<link rel=\"stylesheet\" href=\"" + FONTS_HREF + "\"><style>" + BASE_CSS + "</style></head><body><div class=\"page\">" +
+      code + "<p class=\"made\">Made" + (name ? " by " + esc(name) : "") + " at Future Leaders Lab</p></div></body></html>";
+  }
+
+  /* ---------- Missions ---------- */
+  function cssVal(code, sel, prop) {
+    var st = splitStyle(code).style;
+    var re = new RegExp("(^|[\\s}])" + sel.replace(".", "\\.") + "\\s*\\{([^}]*)\\}");
+    var m = st.match(re);
+    if (!m) return null;
+    var p = m[2].match(new RegExp("(^|[;\\s{])" + prop + "\\s*:\\s*([^;}]+)"));
+    return p ? p[2].trim().toLowerCase() : null;
+  }
+  function checkMissions() {
+    var c = state.code, o = state.origCode;
+    if (c == null || o == null) return;
+    var m = state.missions;
+    if (cssVal(c, "body", "background") !== cssVal(o, "body", "background")) m.page = true;
+    if (cssVal(c, "h1", "color") !== cssVal(o, "h1", "color")) m.titleColor = true;
+    if (cssVal(c, "h1", "font-size") !== cssVal(o, "h1", "font-size")) m.titleSize = true;
+    if (splitStyle(c).rest.replace(/\s+/g, " ").trim() !== splitStyle(o).rest.replace(/\s+/g, " ").trim()) m.words = true;
+    if (cssVal(c, ".box", "border-radius") !== cssVal(o, ".box", "border-radius") || cssVal(c, ".box", "border") !== cssVal(o, ".box", "border") || cssVal(c, ".box", "background") !== cssVal(o, ".box", "background")) m.boxes = true;
+    if (cssVal(c, ".banner", "background") !== cssVal(o, ".banner", "background")) m.sky = true;
+    var h1 = c.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    try { if (h1 && /\p{Extended_Pictographic}/u.test(h1[1])) m.emojiTitle = true; } catch (e) { }
+  }
+  function missionCount() { return MISSIONS.filter(function (x) { return state.missions[x.id]; }).length; }
+
+  /* ---------- Preview ---------- */
+  var previewTimer = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 220);
+  }
+  function updatePreview() {
+    var fr = $("#preview-frame");
+    if (!fr) return;
+    fr.srcdoc = wrapPage(currentCode(), state.form);
+    var url = $("#preview-url");
+    if (url) url.textContent = fileName() ;
+  }
+  function slug(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 14); }
+  function fileName() { return (slug(state.form.name) || "my") + "-bill-page.html"; }
+
+  /* ---------- Form changes ---------- */
+  function onFormChange() {
+    if (state.code != null) {
+      if (state.code === state.origCode) {
+        state.code = genCode(state.form); state.origCode = state.code;
+      } else {
+        state.needsUpdate = true;
+        var n = $("#update-notice");
+        if (n) n.hidden = false;
+      }
+    }
+    saveDraft();
+    schedulePreview();
+    refreshStepMarks();
+  }
+  function applyFormToCode() {
+    var kidStyle = splitStyle(state.code || "").style || genStyle(state.form);
+    var fresh = genCode(state.form);
+    state.code = kidStyle + "\n\n" + genBody(state.form) + "\n";
+    state.origCode = fresh;
+    state.needsUpdate = false;
+    saveDraft();
+  }
+
+  function stepDone(i) {
+    var f = state.form;
+    if (i === 0) return !!f.name.trim() && f.shapes.length > 0;
+    if (i === 1) return !!(f.billTitle.trim() && f.problem.trim() && f.idea.trim() && f.why.trim());
+    if (i === 2) return f.emojis.length > 0;
+    if (i === 3) return missionCount() >= 3;
+    if (i === 4) return !!state.savedAt;
+    return false;
+  }
+  function refreshStepMarks() {
+    $all(".step-btn").forEach(function (b, i) { b.classList.toggle("done", stepDone(i) && i !== state.step); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h === "gallery") return { view: "gallery" };
+    if (/^p-[a-z0-9-]+$/.test(h)) return { view: "page", id: h };
+    return { view: "build" };
+  }
+
+  function sunMark() {
+    return '<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="11" fill="var(--teal)"/><path d="M19 8.5l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L19 24.3l-6.4 3.6 1.5-7.1-5.4-4.9 7.2-.8z" fill="var(--sun)"/></svg>';
+  }
+
+  function render() {
+    var r = route();
+    var app = $("#app");
+    var head = '<header class="top"><div class="wrap">' +
+      '<div class="brand">' + sunMark() + '<div class="brand-text"><span class="brand-kicker">Interactive demo</span><span class="brand-name">Future Leaders <em>Lab</em></span></div></div>' +
+      '<nav class="nav" aria-label="Sections"><button data-go="build"' + (r.view === "build" ? ' aria-current="page"' : "") + '>Build my page</button><button data-go="gallery"' + (r.view !== "build" ? ' aria-current="page"' : "") + '>Class gallery</button></nav>' +
+      '</div></header>';
+    var body = r.view === "gallery" ? renderGallery() : r.view === "page" ? renderSingle(r.id) : renderBuilder();
+    var demoBar = '<div class="demo-bar"><div class="wrap"><span>✨ <b>Try it!</b> In the camp version, 3rd and 4th graders launched their own bill websites that worked on any device, with a live class gallery for families and a class vote. This demo saves your work in this browser, so it’s here when you come back. To build a new one instead, click <button type="button" class="demo-reset">Start over</button> or open the site in a different browser.</span></div></div>';
+    var credit = '<footer class="credit"><div class="wrap"><div class="mats"><b>Camp materials that build up to this page:</b> <a href="materials/Future_Leaders_Lab_Lesson_Plan.pdf" target="_blank" rel="noopener">Lesson plan</a> · <a href="materials/Leadership_Shape_Quiz.pdf" target="_blank" rel="noopener">Leadership quiz</a> · <a href="materials/Write_Your_Bill_Worksheet.pdf" target="_blank" rel="noopener">Bill worksheet</a></div>Designed by Alex Cirone · <a href="https://alexcirone.com" target="_blank" rel="noopener">alexcirone.com</a></div></footer>';
+    app.innerHTML = head + demoBar + body + credit;
+    $all("[data-go]", app).forEach(function (b) {
+      b.addEventListener("click", function () { location.hash = b.getAttribute("data-go"); });
+    });
+    if (r.view === "build") bindBuilder();
+    else if (r.view === "gallery") bindGallery();
+    else bindSingle(r.id);
+  }
+
+  function renderBuilder() {
+    var steps = STEPS.map(function (s, i) {
+      return '<button class="step-btn' + (stepDone(i) && i !== state.step ? " done" : "") + '" data-step="' + i + '"' + (i === state.step ? ' aria-current="step"' : "") + '>' +
+        '<span class="num">' + (i + 1) + '</span><span class="lbl"><b>' + s.label + '</b><small>about ' + s.time + '</small></span></button>';
+    }).join("");
+    var wide = state.step === 3;
+    return '<div class="wrap"><nav class="steps" aria-label="Steps">' + steps + '</nav>' +
+      '<div class="bench' + (wide ? " wide" : "") + '"><section class="panel" id="panel">' + renderStep() + '</section>' +
+      '<aside class="preview"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url" id="preview-url">' + esc(fileName()) + '</span></div>' +
+      '<iframe id="preview-frame" title="Live preview of your page" sandbox=""></iframe></div>' +
+      '<p class="preview-note">This is your real webpage. It changes as you work.</p></aside></div></div>';
+  }
+
+  function updateNotice() {
+    return '<div class="notice" id="update-notice"' + (state.needsUpdate ? "" : " hidden") + '><p>You changed your code in the Code Lab, so new words wait here. Press the button to add them. Your colors and sizes stay.</p><button class="btn primary small" data-act="apply-update">Add my new words</button></div>';
+  }
+  function pager() {
+    var prev = state.step > 0 ? '<button class="btn ghost" data-act="prev">← Back</button>' : "<span></span>";
+    var next = state.step < STEPS.length - 1 ? '<button class="btn primary" data-act="next">Next: ' + STEPS[state.step + 1].label + ' →</button>' : "";
+    return '<div class="pager">' + prev + next + '</div>';
+  }
+
+  function renderStep() {
+    var f = state.form;
+    var s = state.step;
+    if (s === 0) {
+      var tiles = SHAPE_ORDER.map(function (k) {
+        var sh = SHAPES[k];
+        return '<button class="shape" data-shape="' + k + '" aria-pressed="' + (f.shapes.indexOf(k) >= 0) + '"><span class="sym">' + sh.sym + '</span><b>' + sh.name.replace("The ", "") + '</b></button>';
+      }).join("");
+      return '<h2>Step 1 · My leader badge</h2><p class="lead">Look at your quiz. Which shape did you circle the most?</p>' + updateNotice() +
+        '<div class="field"><label for="f-name">My first name</label><input type="text" id="f-name" data-f="name" maxlength="24" autocomplete="off" placeholder="First name only" value="' + esc(f.name) + '"></div>' +
+        '<div class="field"><span class="label">My leadership shape</span><span class="hint">Tie? Pick both. You can pick up to 2.</span><div class="shapes">' + tiles + '</div></div>' +
+        '<div id="power-box">' + powerBox() + '</div>' + pager();
+    }
+    if (s === 1) {
+      var stem = leaderPhrase(f.shapes);
+      return '<h2>Step 2 · My bill</h2><p class="lead">Copy from your bill sheet. Short sentences are great.</p>' + updateNotice() +
+        fieldIn("billTitle", "Bill title", "The Shady Playground Act", 60) +
+        fieldTa("idea", "My bill in one sentence", "My bill will … so that …") +
+        fieldTa("problem", "The problem", "At my school, …") +
+        fieldTa("fact", "A fact that supports my bill", "I asked 20 kids, and 15 said …") +
+        '<div class="row-2">' + fieldTa("how", "How it works", "First … Then …") + fieldTa("who", "Who it helps", "This helps …") + '</div>' +
+        fieldTa("why", "Why my bill is important", "This is important because …") +
+        fieldTa("help", "How you can help", "You can help by … Please vote YES!") +
+        '<div class="sentence"><span class="stem">Because I am <span id="stem-shape">' + esc(stem) + '</span>, I can help this bill happen by…</span>' +
+        '<input type="text" id="f-leaderBy" data-f="leaderBy" maxlength="140" autocomplete="off" placeholder="talking to my principal and asking friends to help" value="' + esc(f.leaderBy) + '"></div>' +
+        fieldIn("anthem", "A line from my anthem (if you want)", "Sing it loud, we can make it right!", 120) + pager();
+    }
+    if (s === 2) {
+      if (!f.emojis.length && SCENES[f.scene]) { f.emojis = SCENES[f.scene].pics.slice(0, MAX_EMOJI); saveDraft(); }
+      var scenes = Object.keys(SCENES).map(function (k) {
+        var sc = SCENES[k];
+        return '<button class="scene" data-scene="' + k + '" aria-pressed="' + (f.scene === k) + '"><span class="art" style="background:linear-gradient(' + sc.sky + ')">' + sc.pics.slice(0, 3).join("") + '</span><span class="nm">' + sc.name + '</span></button>';
+      }).join("");
+      var themes = Object.keys(THEMES).map(function (k) {
+        var t = THEMES[k];
+        return '<button class="theme" data-theme-pick="' + k + '" aria-pressed="' + (f.theme === k) + '"><span class="sw"><i style="background:' + t.bg + '"></i><i style="background:' + t.title + '"></i><i style="background:' + t.heading + '"></i><i style="background:' + t.border + '"></i></span><b>' + t.name + '</b></button>';
+      }).join("");
+      var cats = EMOJIS.map(function (c) {
+        return '<div class="emoji-cat"><span class="label">' + c[0] + '</span><div class="emoji-row">' + c[1].map(function (e) {
+          return '<button data-emoji="' + e + '" aria-label="Add ' + e + '" aria-pressed="' + (f.emojis.indexOf(e) >= 0) + '">' + e + '</button>';
+        }).join("") + '</div></div>';
+      }).join("");
+      return '<h2>Step 3 · Make it pop</h2><p class="lead">Pick a picture and colors that match your bill. Then choose the emojis for the top of your page.</p>' + updateNotice() +
+        '<div class="field"><p class="sub">My picture</p><div class="scenes">' + scenes + '</div></div>' +
+        '<div class="field"><p class="sub">My colors</p><div class="themes">' + themes + '</div></div>' +
+        '<div class="field"><p class="sub">My heading emojis <small style="font-family:var(--font-body);font-size:14px;color:var(--muted);font-weight:400">(<span id="emoji-count">' + f.emojis.length + '</span> of ' + MAX_EMOJI + ')</small></p><span class="hint" style="display:block;margin:-2px 0 8px">These go in the picture at the top of your page. Tap one here to take it off.</span>' +
+        '<div class="tray" id="tray">' + trayHtml() + '</div>' + cats + '</div>' + pager();
+    }
+    if (s === 3) {
+      if (state.code == null) { state.code = genCode(state.form); state.origCode = state.code; saveDraft(); }
+      var chips = COLOR_CHIPS.map(function (c) { return '<button class="chip" data-copy="' + c + '" title="Copy ' + c + '"><i style="background:' + c + '"></i>' + c + '</button>'; }).join("");
+      return '<h2>Step 4 · Code Lab</h2><p class="lead">This is the real code for your page. Finish 3 missions, then try a bonus. Watch your page change!</p>' + updateNotice() +
+        '<div class="missions" id="missions">' + missionsHtml() + '</div>' +
+        '<div class="tip"><p><b>Code clues.</b> <code>&lt;h1&gt;</code> opens a title and <code>&lt;/h1&gt;</code> closes it. Words go in between.</p><p>Every style line ends with a semicolon <code>;</code>. Text between <code>/*</code> and <code>*/</code> is a note for people. The computer skips it.</p></div>' +
+        '<div class="editor"><div class="editor-bar"><span>' + esc(fileName()) + '</span><span class="spacer"></span><span id="reset-area"><button class="btn small" data-act="reset-ask">Start my code over</button></span></div>' +
+        '<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your page code">' + esc(state.code) + '</textarea></div>' +
+        '<div class="field"><span class="label">Color names you can try</span><span class="hint">Tap one to copy it. Then paste it after <code style="font-family:var(--font-code)">background:</code> or <code style="font-family:var(--font-code)">color:</code></span><div class="chips">' + chips + '</div><span class="status" id="copy-status" aria-live="polite"></span></div>' + pager();
+    }
+    // publish
+    var checks = [
+      ["My name", !!f.name.trim()], ["My leadership shape", f.shapes.length > 0], ["Bill title", !!f.billTitle.trim()],
+      ["My bill in one sentence", !!f.idea.trim()], ["Problem, fact, and why it matters", !!(f.problem.trim() && (f.fact || "").trim() && f.why.trim())],
+      ["My leader sentence", !!f.leaderBy.trim()], ["Heading emojis", f.emojis.length > 0], ["3 code missions", missionCount() >= 3]
+    ];
+    var list = checks.map(function (c) { return '<li><span class="dot ' + (c[1] ? "yes" : "no") + '">' + (c[1] ? "✓" : "") + '</span>' + c[0] + '</li>'; }).join("");
+    var ready = !!(f.name.trim() && f.billTitle.trim());
+    var saved = state.pageId && state.savedAt ? '<div class="saved-card"><b>Your page is in the class gallery!</b><span>Your page code is</span><span class="code">#' + esc(state.pageId) + '</span><span class="hint" style="font-size:13px;color:var(--muted)">Grown-ups: add this to the end of the gallery link to open just this page.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary small" data-act="view-mine">See my page</button><button class="btn small" data-act="download" id="dl-btn"' + (dlNs ? "" : " hidden") + '>Download my page</button></div></div>' : "";
+    return '<h2>Step 5 · Publish</h2><p class="lead">Check your list, then save your page to the class gallery. In camp, this button launched each student’s page as a real website their family could open on any device. Here, your page saves to the gallery in this browser.</p>' + updateNotice() +
+      '<ul class="checklist">' + list + '</ul>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn coral" data-act="save" id="save-btn"' + (ready ? "" : " disabled") + '>' + (state.savedAt ? "Save my changes" : "Save to the class gallery") + '</button>' +
+      (ready ? "" : '<span class="status">Add your name and bill title first.</span>') + '</div>' +
+      '<p class="status" id="save-status" aria-live="polite">' + saveHint() + '</p>' + saved +
+      '<div id="newkid-area" style="border-top:1px solid var(--line);padding-top:14px"><button class="btn ghost small" data-act="new-ask">Start a new page for the next kid</button></div>' +
+      '<div class="pager"><button class="btn ghost" data-act="prev">← Back</button></div>';
+  }
+  function saveHint() {
+    if (!capsReady) return "Connecting to the class gallery…";
+    if (!db) return "Saving is off on this computer. Ask a grown-up to open the builder while signed in to Claude.";
+    if (canWrite === false) return "This computer can look at the gallery but can't save. Ask a grown-up for help.";
+    return state.savedAt ? "Saved. Changed something? Press save again." : "";
+  }
+  function fieldIn(key, label, ph, max) {
+    return '<div class="field"><label for="f-' + key + '">' + label + '</label><input type="text" id="f-' + key + '" data-f="' + key + '" maxlength="' + max + '" autocomplete="off" placeholder="' + esc(ph) + '" value="' + esc(state.form[key]) + '"></div>';
+  }
+  function fieldTa(key, label, ph) {
+    return '<div class="field"><label for="f-' + key + '">' + label + '</label><textarea class="txt" id="f-' + key + '" data-f="' + key + '" maxlength="400" rows="2" placeholder="' + esc(ph) + '">' + esc(state.form[key]) + '</textarea></div>';
+  }
+  function powerBox() {
+    var f = state.form;
+    if (!f.shapes.length) return "";
+    return f.shapes.map(function (k) {
+      var sh = SHAPES[k];
+      return '<div class="power"><p><b>' + sh.sym + " " + sh.name + '</b></p><p>Superpower: ' + esc(sh.power) + '</p><p style="color:var(--muted);font-size:14px">Leader challenge: ' + esc(sh.challenge) + '</p></div>';
+    }).join('<div style="height:8px"></div>');
+  }
+  function trayHtml() {
+    var f = state.form;
+    if (!f.emojis.length) return '<span class="empty">Tap emojis below to put them in your heading.</span>';
+    return f.emojis.map(function (e, i) { return '<button data-unemoji="' + i + '" aria-label="Remove ' + e + '">' + e + '</button>'; }).join("");
+  }
+  function missionsHtml() {
+    return MISSIONS.map(function (m) {
+      var d = !!state.missions[m.id];
+      return '<div class="mission' + (d ? " done" : "") + '"><span class="check">' + (d ? "✓" : "") + '</span><div><span class="tag">' + m.tag + '</span><b>' + m.title + '</b><small>' + m.how + '</small></div></div>';
+    }).join("");
+  }
+
+  function bindBuilder() {
+    var panel = $("#panel");
+    $all("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { goStep(parseInt(b.getAttribute("data-step"), 10)); });
+    });
+    panel.addEventListener("click", onPanelClick);
+    panel.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.id === "code") {
+        state.code = t.value; checkMissions();
+        var ms = $("#missions"); if (ms) ms.innerHTML = missionsHtml();
+        saveDraft(); schedulePreview(); refreshStepMarks();
+        return;
+      }
+      var k = t.getAttribute && t.getAttribute("data-f");
+      if (k) { state.form[k] = t.value; onFormChange(); }
+    });
+    var code = $("#code");
+    if (code) {
+      code.addEventListener("keydown", function (e) {
+        if (e.key === "Tab" && !e.shiftKey) {
+          e.preventDefault();
+          var s = code.selectionStart, en = code.selectionEnd;
+          code.value = code.value.slice(0, s) + "  " + code.value.slice(en);
+          code.selectionStart = code.selectionEnd = s + 2;
+          code.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
+    updatePreview();
+  }
+  function goStep(i) {
+    state.step = i; saveDraft();
+    render();
+    window.scrollTo({ top: 0 });
+  }
+  function rerenderPanel() {
+    var p = $("#panel"); if (!p) return;
+    p.innerHTML = renderStep();
+  }
+  function onPanelClick(e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    var f = state.form;
+    if (t.hasAttribute("data-shape")) {
+      var k = t.getAttribute("data-shape"), i = f.shapes.indexOf(k);
+      if (i >= 0) f.shapes.splice(i, 1); else { f.shapes.push(k); if (f.shapes.length > 2) f.shapes.shift(); }
+      $all("[data-shape]").forEach(function (b) { b.setAttribute("aria-pressed", f.shapes.indexOf(b.getAttribute("data-shape")) >= 0); });
+      $("#power-box").innerHTML = powerBox();
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-scene")) {
+      var newScene = SCENES[t.getAttribute("data-scene")];
+      f.scene = t.getAttribute("data-scene");
+      // Picking a picture loads its emojis into the heading. Kids can then swap them below.
+      if (newScene) { f.emojis = newScene.pics.slice(0, MAX_EMOJI); refreshEmojiUi(); }
+      $all("[data-scene]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-scene") === f.scene); });
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-theme-pick")) {
+      f.theme = t.getAttribute("data-theme-pick");
+      $all("[data-theme-pick]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-pick") === f.theme); });
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-emoji")) {
+      var em = t.getAttribute("data-emoji"), j = f.emojis.indexOf(em);
+      if (j >= 0) f.emojis.splice(j, 1); else if (f.emojis.length < MAX_EMOJI) f.emojis.push(em);
+      refreshEmojiUi(); onFormChange(); return;
+    }
+    if (t.hasAttribute("data-unemoji")) {
+      f.emojis.splice(parseInt(t.getAttribute("data-unemoji"), 10), 1);
+      refreshEmojiUi(); onFormChange(); return;
+    }
+    if (t.hasAttribute("data-copy")) {
+      var val = t.getAttribute("data-copy"), st = $("#copy-status");
+      try {
+        navigator.clipboard.writeText(val).then(function () { if (st) st.textContent = "Copied " + val + "! Now paste it into your code."; }, function () { if (st) st.textContent = "Type this color: " + val; });
+      } catch (err) { if (st) st.textContent = "Type this color: " + val; }
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "next") goStep(state.step + 1);
+    else if (act === "prev") goStep(state.step - 1);
+    else if (act === "apply-update") {
+      applyFormToCode();
+      if (state.step === 3) { var ta = $("#code"); if (ta) ta.value = state.code; }
+      var n = $("#update-notice"); if (n) n.hidden = true;
+      schedulePreview();
+    }
+    else if (act === "reset-ask") {
+      $("#reset-area").innerHTML = '<span class="confirm" style="background:transparent;padding:0"><span>Erase your code changes?</span><button class="btn coral small" data-act="reset-yes">Yes, start over</button><button class="btn small" data-act="reset-no">Keep my code</button></span>';
+    }
+    else if (act === "reset-no") { $("#reset-area").innerHTML = '<button class="btn small" data-act="reset-ask">Start my code over</button>'; }
+    else if (act === "reset-yes") {
+      state.code = genCode(state.form); state.origCode = state.code; state.needsUpdate = false;
+      saveDraft(); rerenderPanel(); bindCodeKeys(); schedulePreview();
+    }
+    else if (act === "save") saveToGallery();
+    else if (act === "view-mine") { if (state.pageId) location.hash = state.pageId; }
+    else if (act === "download") downloadPage(currentCode(), state.form, $("#save-status"));
+    else if (act === "new-ask") {
+      $("#newkid-area").innerHTML = '<div class="confirm"><span>Clear this computer for the next kid? Saved pages stay in the gallery.</span><button class="btn coral small" data-act="new-yes">Yes, clear it</button><button class="btn small" data-act="new-no">Not yet</button></div>';
+    }
+    else if (act === "new-no") { $("#newkid-area").innerHTML = '<button class="btn ghost small" data-act="new-ask">Start a new page for the next kid</button>'; }
+    else if (act === "new-yes") {
+      state.form = clone(BLANK); state.code = null; state.origCode = null; state.needsUpdate = false; state.missions = {}; state.pageId = null; state.savedAt = null;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (err) { }
+      goStep(0);
+    }
+  }
+  function bindCodeKeys() {
+    var code = $("#code");
+    if (!code) return;
+    code.addEventListener("keydown", function (e) {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        var s = code.selectionStart, en = code.selectionEnd;
+        code.value = code.value.slice(0, s) + "  " + code.value.slice(en);
+        code.selectionStart = code.selectionEnd = s + 2;
+        code.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }
+  function refreshEmojiUi() {
+    var f = state.form;
+    $("#tray").innerHTML = trayHtml();
+    $("#emoji-count").textContent = f.emojis.length;
+    $all("[data-emoji]").forEach(function (b) { b.setAttribute("aria-pressed", f.emojis.indexOf(b.getAttribute("data-emoji")) >= 0); });
+  }
+
+  /* ---------- Saving ---------- */
+  function makeId(name) {
+    var a = "abcdefghjkmnpqrstuvwxyz23456789", r = "";
+    for (var i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
+    return "p-" + (slug(name) || "kid") + "-" + r;
+  }
+  function saving(on) { var b = $("#save-btn"); if (b) { b.disabled = on; b.textContent = on ? "Saving…" : (state.savedAt ? "Save my changes" : "Save to the class gallery"); } }
+  async function saveToGallery() {
+    var st = $("#save-status");
+    if (!db) { if (st) { st.textContent = saveHint() || "Saving is off on this computer."; st.className = "status err"; } return; }
+    var f = state.form;
+    if (!state.pageId) state.pageId = makeId(f.name);
+    var existing = pages.filter(function (p) { return p.id === state.pageId; })[0];
+    var rec = {
+      name: f.name.trim().slice(0, 24), billTitle: f.billTitle.trim().slice(0, 80), shapes: f.shapes.slice(0, 2),
+      code: currentCode().slice(0, 60000), votes: existing && typeof existing.votes === "number" ? existing.votes : 0,
+      updatedAt: new Date().toISOString()
+    };
+    saving(true);
+    try {
+      await db.collection("pages").doc(state.pageId).set(rec);
+      state.savedAt = rec.updatedAt; saveDraft();
+      rerenderPanel(); refreshStepMarks();
+      var s2 = $("#save-status"); if (s2) { s2.textContent = "Saved! Your page is in the class gallery."; s2.className = "status"; }
+    } catch (err) {
+      saving(false);
+      var msg = "Your page didn't save. Ask a grown-up to check that this computer is signed in, then try again.";
+      if (err && err.code === "invalid_argument") msg = "This computer can't save to the gallery. Ask a grown-up to sign in to Claude here.";
+      if (err && err.code === "quota_exceeded") msg = "The gallery is full. Ask a grown-up to remove a test page.";
+      if (st) { st.textContent = msg; st.className = "status err"; }
+    }
+  }
+  async function downloadPage(code, meta, statusEl) {
+    if (!dlNs) return;
+    try {
+      await dlNs.save({ filename: (slug(meta.name) || "my") + "-bill-page.html", data: wrapPage(code, meta) });
+      if (statusEl) statusEl.textContent = "Downloaded.";
+    } catch (err) {
+      if (statusEl && err && err.code !== "declined") statusEl.textContent = "Downloading didn't work on this computer.";
+    }
+  }
+
+  /* ---------- Gallery ---------- */
+  function sortedPages() {
+    return pages.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || "") || (a.id < b.id ? -1 : 1); });
+  }
+  function symsFor(p) { return (p.shapes || []).map(function (k) { return SHAPES[k] ? SHAPES[k].sym : ""; }).join(" "); }
+  function renderGallery() {
+    var list = sortedPages();
+    var teacher = canEdit ? '<div class="teacher"><h2>Grown-up tools</h2>' +
+      '<p>Saved pages show here as kids press Save. When everyone is done, publish the gallery so families can open it from your share link, even if they are not signed in. Each kid\'s page link is your share link plus their page code (like <b>#p-mia-k2r9</b>).</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn primary small" data-act="publish-families"' + (artNs && list.length ? "" : " disabled") + '>Publish gallery for families</button>' +
+      '<span class="status" id="publish-status" aria-live="polite">' + esc(publishMsg || (artNs ? "" : "Publishing for families isn't available in this view.")) + '</span></div></div>' : "";
+    var cards = list.map(function (p) {
+      var conf = galleryConfirm === p.id;
+      return '<article class="card"><div class="thumb" data-open="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Open ' + esc(p.name) + '\'s page"><iframe sandbox="" loading="lazy" tabindex="-1" title="' + esc(p.name) + ' page preview" data-thumb="' + esc(p.id) + '"></iframe></div>' +
+        '<div class="body"><div class="who"><b>' + esc(p.name || "Leader") + '</b><span class="syms">' + symsFor(p) + '</span></div><p class="bill">' + esc(p.billTitle || "") + '</p>' +
+        '<div class="meta"><span>' + (p.votes ? "✋ " + p.votes + " supporters" : "#" + esc(p.id)) + '</span>' +
+        (canEdit ? (conf ? '<span class="confirm" style="padding:4px 8px">Remove?<button class="btn coral small" data-del-yes="' + esc(p.id) + '">Remove</button><button class="btn small" data-del-no="1">Keep</button></span>' : '<button class="btn small ghost" data-del-ask="' + esc(p.id) + '">Remove</button>') : "") +
+        '</div></div></article>';
+    }).join("");
+    var empty = '<div class="empty-state"><b>No pages yet</b>Pages show up here when kids press <i>Save to the class gallery</i> in Step 5.</div>';
+    return '<div class="wrap"><div class="gallery-head"><div><h1>Our Election Day bills</h1><p>' + list.length + (list.length === 1 ? " page" : " pages") + ' from the Future Leaders Lab' + (live ? "" : "") + '</p></div>' +
+      '<div class="actions">' + (list.length ? '<button class="btn coral" data-act="share-start">Start share time →</button>' : "") + '</div></div>' +
+      teacher + (list.length ? '<div class="cards">' + cards + '</div>' : empty) + '</div>';
+  }
+  function bindGallery() {
+    $all("[data-thumb]").forEach(function (fr) {
+      var p = pages.filter(function (x) { return x.id === fr.getAttribute("data-thumb"); })[0];
+      if (p) fr.srcdoc = wrapPage(p.code || "", p);
+    });
+    var app = $("#app");
+    app.addEventListener("click", galleryClick);
+    app.addEventListener("keydown", function (e) {
+      var t = e.target.closest && e.target.closest("[data-open]");
+      if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = t.getAttribute("data-open"); }
+    });
+  }
+  function galleryClick(e) {
+    var t = e.target.closest("[data-open],button");
+    if (!t) return;
+    if (t.hasAttribute("data-open")) { location.hash = t.getAttribute("data-open"); return; }
+    if (t.hasAttribute("data-del-ask")) { galleryConfirm = t.getAttribute("data-del-ask"); render(); return; }
+    if (t.hasAttribute("data-del-no")) { galleryConfirm = null; render(); return; }
+    if (t.hasAttribute("data-del-yes")) {
+      var id = t.getAttribute("data-del-yes"); galleryConfirm = null;
+      if (db) db.collection("pages").doc(id).delete().catch(function () { });
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "share-start") { var l = sortedPages(); if (l.length) location.hash = l[0].id; }
+    if (act === "publish-families") publishFamilies(t);
+  }
+
+  /* ---------- Single page / share time ---------- */
+  function renderSingle(id) {
+    var list = sortedPages();
+    var idx = -1;
+    list.forEach(function (p, i) { if (p.id === id) idx = i; });
+    if (idx < 0) {
+      return '<div class="wrap"><div class="missing"><h1 style="font-family:var(--font-display)">' + (capsReady || pages.length ? "We can't find that page" : "Loading the page…") + '</h1><p>' + (capsReady || pages.length ? "Check the page code, or open the class gallery." : "") + '</p><button class="btn primary" data-go="gallery">Open the class gallery</button></div></div>';
+    }
+    var p = list[idx];
+    var prev = idx > 0 ? list[idx - 1].id : "", next = idx < list.length - 1 ? list[idx + 1].id : "";
+    var votes = p.votes || 0;
+    var voteUi = canWrite ? '<div class="vote" aria-label="Floor vote"><span>✋ Supporters</span><button data-vote="-1" aria-label="One less">−</button><span class="n" id="vote-n">' + votes + '</span><button class="plus" data-vote="1" aria-label="One more">+</button></div>'
+      : (votes ? '<div class="vote" style="padding-right:14px"><span>✋ Supporters</span><span class="n">' + votes + '</span></div>' : "");
+    return '<div class="wrap"><div class="viewbar"><button class="btn ghost small" data-go="gallery">← Gallery</button>' +
+      '<div class="title"><b>' + esc(p.name) + ' <span style="color:var(--coral)">' + symsFor(p) + '</span></b><span>' + esc(p.billTitle) + ' · page ' + (idx + 1) + ' of ' + list.length + '</span></div>' + voteUi +
+      '<button class="btn small" data-nav="' + prev + '"' + (prev ? "" : " disabled") + '>← Back</button><button class="btn primary small" data-nav="' + next + '"' + (next ? "" : " disabled") + '>Next kid →</button>' +
+      (dlNs ? '<button class="btn small ghost" data-act="dl-page">Download</button>' : "") + '</div>' +
+      '<div class="pageframe"><iframe id="single-frame" sandbox="allow-same-origin" title="' + esc(p.name) + '\'s bill page"></iframe></div></div>';
+  }
+  var voteTimer = null, pendingVotes = null;
+  function bindSingle(id) {
+    var p = pages.filter(function (x) { return x.id === id; })[0];
+    var fr = $("#single-frame");
+    if (p && fr) {
+      fr.addEventListener("load", function () { fit(fr); setTimeout(function () { fit(fr); }, 700); setTimeout(function () { fit(fr); }, 2000); });
+      fr.srcdoc = wrapPage(p.code || "", p);
+    }
+    $all("[data-nav]").forEach(function (b) { b.addEventListener("click", function () { var to = b.getAttribute("data-nav"); if (to) { location.hash = to; window.scrollTo({ top: 0 }); } }); });
+    $all("[data-vote]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!p) return;
+        var cur = pendingVotes != null ? pendingVotes : (p.votes || 0);
+        cur = Math.max(0, Math.min(99, cur + parseInt(b.getAttribute("data-vote"), 10)));
+        pendingVotes = cur; $("#vote-n").textContent = cur;
+        clearTimeout(voteTimer);
+        voteTimer = setTimeout(function () {
+          var v = pendingVotes; pendingVotes = null;
+          if (db) db.collection("pages").doc(p.id).update({ votes: v }).catch(function () { });
+        }, 700);
+      });
+    });
+    var dl = $("[data-act='dl-page']");
+    if (dl && p) dl.addEventListener("click", function () { downloadPage(p.code || "", p, null); });
+  }
+  function fit(fr) {
+    try {
+      var d = fr.contentDocument;
+      if (d && d.documentElement) fr.style.height = (d.documentElement.scrollHeight + 8) + "px";
+    } catch (e) { fr.style.height = "1400px"; }
+  }
+
+  /* ---------- Publish for families (embeds pages into the page itself) ---------- */
+  var FALLBACK_RESET = ":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
+  async function publishFamilies(btn) {
+    var st = $("#publish-status");
+    if (!artNs) return;
+    btn.disabled = true; if (st) st.textContent = "Publishing…";
+    var list = sortedPages().map(function (p) { return { id: p.id, name: p.name, billTitle: p.billTitle, shapes: p.shapes, code: p.code, votes: p.votes || 0, updatedAt: p.updatedAt }; });
+    var json = JSON.stringify(list).replace(/</g, "\\u003c");
+    var reset = FALLBACK_RESET;
+    $all("head style").forEach(function (s) { if (s.textContent.indexOf("[hidden]") >= 0 && s.textContent.length < 2000) reset = s.textContent; });
+    var html = "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" + reset + "</style></head><body>" +
+      "<title>Future Leaders Lab · Demo</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" +
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap\">\n" +
+      "<style id=\"css\">" + document.getElementById("css").textContent + "</style>\n" +
+      "<div id=\"app\"></div>\n" +
+      "<script type=\"application/json\" id=\"published-pages\">" + json + SC + "\n" +
+      "<script id=\"appjs\">" + document.getElementById("appjs").textContent + SC + "\n" +
+      "</body></html>";
+    try {
+      sessionStorage.setItem("fll-published", "1");
+    } catch (e) { }
+    try {
+      await artNs.publish(html);
+    } catch (err) {
+      btn.disabled = false;
+      var m = "Publishing didn't work. Try again in a minute.";
+      if (err && (err.code === "not_writer" || err.code === "not_granted")) m = "Only the gallery's owner or an editor can publish it for families.";
+      if (err && err.code === "conflict") m = "Someone else just published. The page is reloading.";
+      if (err && err.code === "too_large") m = "The gallery is too big to publish in one go.";
+      publishMsg = m;
+      if (st) st.textContent = m;
+    }
+  }
+
+  /* ---------- Capabilities ---------- */
+  var GALLERY_KEY = "fll-demo-gallery-v1";
+  function demoDb(seed) {
+    var store = null, listeners = [];
+    try { var raw = localStorage.getItem(GALLERY_KEY); var got = raw ? JSON.parse(raw) : null; if (got && typeof got === "object" && !Array.isArray(got)) store = got; } catch (e) { store = null; }
+    if (!store) { store = {}; seed.forEach(function (p) { var o = clone(p); var id = o.id; delete o.id; store[id] = o; }); }
+    function persist() { try { localStorage.setItem(GALLERY_KEY, JSON.stringify(store)); } catch (e) { } }
+    function snap() { return { docs: Object.keys(store).map(function (id) { var o = store[id]; return { id: id, data: function () { return clone(o); } }; }) }; }
+    function emit() { var sn = snap(); listeners.forEach(function (cb) { setTimeout(function () { cb(sn); }, 0); }); }
+    return {
+      collection: function () {
+        return {
+          doc: function (id) {
+            return {
+              set: function (rec) { store[id] = clone(rec); persist(); emit(); return Promise.resolve(); },
+              update: function (rec) { store[id] = Object.assign(store[id] || {}, clone(rec)); persist(); emit(); return Promise.resolve(); },
+              delete: function () { delete store[id]; persist(); emit(); return Promise.resolve(); }
+            };
+          },
+          onSnapshot: function (cb) { listeners.push(cb); cb(snap()); return function () { }; }
+        };
+      }
+    };
+  }
+  function demoPage(id, votes, f) {
+    var form = Object.assign(clone(BLANK), f);
+    return { id: id, name: form.name, billTitle: form.billTitle, shapes: form.shapes, code: genCode(form), votes: votes, updatedAt: "2026-11-03T15:00:00.000Z" };
+  }
+  var DEMO_PAGES = [
+    ["p-maya-sample", 7, { name: "Maya", shapes: ["heart"], billTitle: "The Buddy Bench Act", problem: "At my school, some kids sit alone at recess and feel left out.", idea: "My bill will put a Buddy Bench on every playground so that no kid has to play alone.", fact: "I asked 18 kids at lunch, and 12 said they have felt left out at recess.", help: "You can help by inviting a kid on the Buddy Bench to play. Please vote YES!", who: "This helps kids who need a friend to play with.", how: "First, we put a bench by the swings. Then, when someone sits on it, a kid asks them to play.", why: "This is important because nobody should feel lonely at recess.", leaderBy: "inviting kids on the bench to play with my group", emojis: ["🤝", "😊", "🛝"], scene: "playground", theme: "sunrise" }],
+    ["p-leo-sample", 5, { name: "Leo", shapes: ["square"], billTitle: "The Recycling in Every Room Act", problem: "At my school, we throw away lots of paper and bottles every day.", idea: "My bill will put a recycling bin in every classroom so that less trash goes to the landfill.", fact: "I counted 23 plastic bottles in our cafeteria trash after one lunch.", help: "You can help by recycling your bottles and paper. Please vote YES!", who: "This helps our school and our planet.", how: "First, each class gets a blue bin. Then, a class recycling team empties it every Friday.", why: "This is important because recycling keeps trash out of parks and oceans.", leaderBy: "making a recycling schedule for every class", emojis: ["♻️", "🌎", "🌳"], scene: "park", theme: "garden" }],
+    ["p-sofia-sample", 9, { name: "Sofia", shapes: ["star"], billTitle: "The Safe Crosswalk Act", problem: "In my town, cars drive fast near our school, and crossing the street is scary.", idea: "My bill will add a flashing sign and a crossing guard at every school so that kids can cross the street safely.", fact: "I asked 15 kids, and 11 said crossing the street near school feels scary.", help: "You can help by signing our letter to the mayor. Please vote YES!", who: "This helps kids and families who walk to school.", how: "First, the town puts up a flashing sign. Then, a crossing guard helps kids cross every morning.", why: "This is important because everyone should get to school safely.", leaderBy: "getting my classmates excited to sign a letter to the mayor", emojis: ["🚦", "🏫", "⭐"], scene: "city", theme: "firetruck" }]
+  ];
+  async function initCaps() {
+    var seed = [];
+    try { seed = DEMO_PAGES.map(function (d) { return demoPage(d[0], d[1], d[2]); }); } catch (e) { seed = []; }
+    db = demoDb(seed);
+    canWrite = true; canEdit = false; artNs = null;
+    dlNs = { save: function (o) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([o.data], { type: "text/html" }));
+      a.download = o.filename; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      return Promise.resolve();
+    } };
+    capsReady = true;
+    db.collection("pages").onSnapshot(function (snap) {
+      pages = snap.docs.map(function (d) { var o = d.data() || {}; return Object.assign({ id: d.id }, o); });
+      live = true;
+      var r = route();
+      if (r.view !== "build") render();
+    });
+    var r = route();
+    if (r.view !== "build") render(); else rerenderStatus();
+  }
+  function rerenderStatus() {
+    var st = $("#save-status");
+    if (st && !st.classList.contains("err")) st.textContent = saveHint();
+    var dlb = $("#dl-btn"); if (dlb) dlb.hidden = !dlNs;
+  }
+
+  window.addEventListener("hashchange", function () { galleryConfirm = null; render(); });
+  loadDraft();
+  render();
+  initCaps();
+})();
+</script>
+<script>
+{
+  const PREFIX = "fll-";
+  let armed = false, timer = 0;
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest ? e.target.closest(".demo-reset") : null;
+    if (!b) return;
+    e.preventDefault();
+    if (!armed) {
+      armed = true; b.textContent = "Tap again to erase your pages";
+      clearTimeout(timer);
+      timer = setTimeout(function () { armed = false; document.querySelectorAll(".demo-reset").forEach(function (x) { x.textContent = "Start over"; }); }, 4000);
+      return;
+    }
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); }); } catch (err) { }
+    try { sessionStorage.clear(); } catch (err) { }
+    location.hash = "build"; location.reload();
+  });
+}
+</script>
+</body>
+</html>

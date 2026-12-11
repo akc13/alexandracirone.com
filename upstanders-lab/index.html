@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Upstanders Lab · Demo</title>
+<meta name="claude:search" content="An interactive demo of a kid-friendly petition and poster builder from a one-day service camp. Visitors pick an upstander type, type a two-part petition, design a poster, and edit real HTML and CSS in a Code Lab with missions. Saved pages join a pretend class gallery where people can sign. Bright, rounded, classroom style.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="css">
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: brand bar, step rail, then a two-pane workbench (kid's controls left, live page right) that stacks on narrow screens. */
+:root {
+  --bg: #F2F7FA;
+  --surface: #FFFFFF;
+  --sunk: #E8F1F4;
+  --ink: #142A4C;
+  --muted: #56677F;
+  --line: #D3E0E8;
+  --teal: #12807A;
+  --teal-soft: #DCF0EE;
+  --coral: #DE4F3C;
+  --coral-soft: #FCE6E2;
+  --sun: #F5C23E;
+  --sun-soft: #FFF3D2;
+  --code-bg: #142A4C;
+  --code-ink: #F2F7FA;
+  --ok: #1E8A4C;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1829; --surface: #15243A; --sunk: #1B2E48; --ink: #EAF1F8; --muted: #A2B3C8; --line: #2A3E5A;
+    --teal: #43C2B8; --teal-soft: #173B44; --coral: #FF7B66; --coral-soft: #3D2229; --sun: #F5C23E; --sun-soft: #3A3220;
+    --code-bg: #081120; --code-ink: #EAF1F8; --ok: #5BD08C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1829; --surface: #15243A; --sunk: #1B2E48; --ink: #EAF1F8; --muted: #A2B3C8; --line: #2A3E5A;
+  --teal: #43C2B8; --teal-soft: #173B44; --coral: #FF7B66; --coral-soft: #3D2229; --sun: #F5C23E; --sun-soft: #3A3220;
+  --code-bg: #081120; --code-ink: #EAF1F8; --ok: #5BD08C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1440px; margin: 0 auto; }
+
+/* Top bar */
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand svg { flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.demo-bar { background: var(--sun); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.demo-bar .wrap { padding-top: 9px; padding-bottom: 9px; }
+.demo-reset { font: inherit; font-weight: 700; background: none; border: 0; padding: 2px 0; margin: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.credit { margin-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.credit .wrap { padding-top: 16px; padding-bottom: 22px; text-align: center; }
+.credit a { color: var(--teal); font-weight: 600; }
+.credit .mats { margin-bottom: 10px; line-height: 1.8; }
+.credit .mats b { color: var(--ink, inherit); font-weight: 600; }
+.brand-kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--ink); }
+.brand-name em { font-style: normal; color: var(--coral); }
+.nav { margin-left: auto; display: flex; gap: 6px; background: var(--sunk); padding: 4px; border-radius: 999px; }
+.nav button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 600; color: var(--muted); }
+.nav button[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(20,42,76,.15); }
+
+/* Steps */
+.steps { display: flex; gap: 8px; padding-block: 14px; overflow-x: auto; }
+.step-btn { flex: 1 0 auto; display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 16px 6px 6px; text-align: left; }
+.step-btn .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); font-family: var(--font-display); font-weight: 800; font-size: 18px; flex: none; }
+.step-btn .lbl { display: flex; flex-direction: column; line-height: 1.15; }
+.step-btn .lbl b { font-weight: 600; }
+.step-btn .lbl small { color: var(--muted); font-size: 12px; }
+.step-btn[aria-current="step"] { border-color: var(--teal); background: var(--teal-soft); }
+.step-btn[aria-current="step"] .num { background: var(--teal); color: #fff; }
+.step-btn.done .num { background: var(--sun); color: #142A4C; }
+
+/* Workbench */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; padding-bottom: 40px; align-items: start; }
+.bench.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .bench, .bench.wide { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.panel h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.05; margin: 0; text-wrap: balance; }
+.panel .lead { margin: -8px 0 0; color: var(--muted); max-width: 60ch; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .label { font-weight: 600; }
+.field .hint { font-size: 13px; color: var(--muted); }
+input[type="text"], textarea.txt { width: 100%; border: 2px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 17px; }
+textarea.txt { resize: vertical; min-height: 64px; }
+input[type="text"]:focus, textarea.txt:focus { border-color: var(--teal); outline: none; background: var(--surface); }
+.row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.sentence { background: var(--sun-soft); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.sentence .stem { font-weight: 600; }
+.sentence .stem span { color: var(--coral); }
+
+.pager { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 600; background: var(--sunk); color: var(--ink); }
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.coral { background: var(--coral); color: #fff; }
+.btn.ghost { background: transparent; border: 2px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.small { padding: 7px 14px; font-size: 14px; }
+
+/* Shape tiles */
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shape { border: 2px solid var(--line); background: var(--bg); border-radius: var(--radius); padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.shape .sym { font-size: 34px; line-height: 1.1; color: var(--teal); }
+.shape b { font-weight: 600; font-size: 15px; }
+.shape[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); }
+.shape[aria-pressed="true"] .sym { color: var(--coral); }
+.power { border-left: 5px solid var(--coral); background: var(--coral-soft); padding: 12px 14px; border-radius: 0 12px 12px 0; }
+.power p { margin: 2px 0; }
+
+/* Pictures, colors, stickers */
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.scene { border: 3px solid transparent; border-radius: 14px; padding: 0; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.scene .art { height: 64px; display: flex; align-items: center; justify-content: center; font-size: 26px; gap: 2px; }
+.scene span.nm { font-size: 13px; font-weight: 600; padding: 5px 4px; }
+.scene[aria-pressed="true"] { border-color: var(--coral); }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.theme { border: 3px solid var(--line); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.theme .sw { display: flex; height: 30px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,.12); }
+.theme .sw i { flex: 1; }
+.theme b { font-weight: 600; font-size: 14px; }
+.theme[aria-pressed="true"] { border-color: var(--coral); }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; padding: 8px; border: 2px dashed var(--line); border-radius: 14px; align-items: center; }
+.tray .empty { color: var(--muted); font-size: 14px; padding-left: 4px; }
+.tray button { font-size: 28px; border: 0; background: var(--sunk); border-radius: 10px; width: 44px; height: 44px; }
+.emoji-cat { display: flex; flex-direction: column; gap: 4px; }
+.emoji-cat .label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.emoji-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.emoji-row button { font-size: 26px; width: 44px; height: 44px; border: 2px solid transparent; border-radius: 10px; background: transparent; }
+.emoji-row button:hover { background: var(--sunk); }
+.emoji-row button[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); }
+.sub { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin: 0; }
+
+/* Code lab */
+.missions { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.mission { display: flex; gap: 10px; align-items: flex-start; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.mission .check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-top: 2px; }
+.mission.done { border-color: var(--ok); }
+.mission.done .check { background: var(--ok); border-color: var(--ok); color: #fff; }
+.mission b { display: block; font-weight: 600; }
+.mission small { color: var(--muted); font-size: 13px; display: block; }
+.mission code, .tip code { font-family: var(--font-code); font-size: 13px; background: var(--sunk); padding: 1px 5px; border-radius: 5px; }
+.mission .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--coral); font-weight: 700; }
+.editor { border-radius: 16px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--line); }
+.editor-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: var(--code-ink); font-family: var(--font-code); font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.12); flex-wrap: wrap; }
+.editor-bar .spacer { flex: 1; }
+.editor textarea { display: block; width: 100%; min-height: 460px; border: 0; resize: vertical; background: var(--code-bg); color: var(--code-ink); font-family: var(--font-code); font-size: 15px; line-height: 1.6; padding: 14px 16px; tab-size: 2; white-space: pre; overflow: auto; }
+.editor textarea:focus { outline: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px 4px 4px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-code); font-size: 13px; }
+.chip i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+.paste-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.paste-label { font-weight: 600; font-size: 15px; }
+.paste-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.paste-btn { width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; line-height: 1; padding: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+.paste-btn:hover { background: var(--sunk); }
+@media (max-width: 480px) { .paste-grid { grid-template-columns: minmax(0, 1fr); gap: 2px; } .paste-row { margin-bottom: 8px; } }
+.tip { background: var(--sun-soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.tip p { margin: 4px 0; }
+.notice { background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.notice p { margin: 0; flex: 1 1 220px; }
+.confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--coral-soft); border-radius: 12px; padding: 8px 12px; }
+
+/* Preview */
+.preview { position: sticky; top: 12px; min-width: 0; }
+.browser { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(20,42,76,.45); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--sunk); }
+.browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.browser-bar i:nth-child(1) { background: var(--coral); } .browser-bar i:nth-child(2) { background: var(--sun); } .browser-bar i:nth-child(3) { background: var(--teal); }
+.browser-bar .url { margin-left: 8px; font-family: var(--font-code); font-size: 12px; color: var(--muted); background: var(--surface); padding: 3px 10px; border-radius: 999px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser iframe { display: block; width: 100%; border: 0; height: max(480px, calc(100vh - 220px)); background: #fff; }
+.preview-note { font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+
+/* Publish */
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checklist li { display: flex; gap: 10px; align-items: center; }
+.checklist .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.checklist .yes { background: var(--ok); color: #fff; }
+.checklist .no { background: var(--sunk); color: var(--muted); border: 2px solid var(--line); }
+.saved-card { border: 2px solid var(--teal); background: var(--teal-soft); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.saved-card .code { font-family: var(--font-code); font-size: 22px; font-weight: 600; letter-spacing: .02em; user-select: all; }
+.status { font-size: 14px; color: var(--muted); margin: 0; }
+.status.err { color: var(--coral); }
+
+/* Gallery */
+.gallery-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-block: 22px 14px; }
+.gallery-head h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1; margin: 0; }
+.gallery-head p { margin: 4px 0 0; color: var(--muted); }
+.gallery-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding-bottom: 30px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.card .thumb { height: 190px; overflow: hidden; position: relative; background: #fff; border-bottom: 1px solid var(--line); cursor: pointer; }
+.card .thumb iframe { width: 1100px; height: 700px; border: 0; transform: translateX(-50%) scale(.33); transform-origin: 50% 0; pointer-events: none; position: absolute; left: 50%; top: 0; }
+.card .thumb .fit { position: absolute; inset: 0; }
+.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card .who { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card .who b { font-family: var(--font-display); font-size: 20px; }
+.card .who .syms { color: var(--coral); font-size: 18px; }
+.card .bill { margin: 0; font-weight: 500; text-wrap: balance; }
+.card .meta { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.teacher { background: var(--sun-soft); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.teacher h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
+.teacher p { margin: 0; max-width: 75ch; }
+.empty-state { border: 2px dashed var(--line); border-radius: 20px; padding: 40px 20px; text-align: center; color: var(--muted); }
+.empty-state b { display: block; font-family: var(--font-display); font-size: 24px; color: var(--ink); }
+
+/* Single page / share view */
+.viewbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-block: 12px; }
+.viewbar .title { min-width: 0; flex: 1 1 240px; }
+.viewbar .title b { font-family: var(--font-display); font-size: 22px; display: block; line-height: 1.1; }
+.viewbar .title span { color: var(--muted); font-size: 14px; }
+.vote { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 14px; }
+.vote .n { font-family: var(--font-display); font-size: 24px; font-weight: 800; min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.vote button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--sunk); font-size: 20px; font-weight: 700; }
+.vote button.plus { background: var(--teal); color: #fff; }
+.pv-tabs { display: flex; gap: 6px; margin: 0 0 10px; }
+.pv-tabs button { flex: 1; padding: 9px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); font: inherit; font-weight: 600; font-size: 15px; color: inherit; cursor: pointer; }
+.pv-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tapbar { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; background: var(--surface); border: 2px solid var(--line); border-radius: 20px; padding: 14px 18px; margin: 0 0 14px; }
+.tap { font: inherit; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1; color: #fff; background: var(--coral); border: 0; border-radius: 999px; padding: 16px 28px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.18); transition: transform .08s; }
+.tap:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.tap.done { background: var(--teal); cursor: default; }
+.tap:disabled:not(.done) { opacity: .5; cursor: default; }
+.tapcount { font-size: 18px; } .tapcount b { font-family: var(--font-display); font-size: 34px; line-height: 1; }
+.tapbar .fine { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.tapbar .linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.tapcount b.pop { display: inline-block; animation: pop .45s ease; }
+.sign-cta { display: flex; justify-content: center; margin: -10px 0 30px; }
+.sign-card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 0 0 30px; display: grid; gap: 10px; max-width: 620px; }
+.sign-card h2 { font-family: var(--font-display); margin: 0; font-size: 26px; line-height: 1.1; }
+.sign-card p { margin: 0; }
+.sign-card input { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: #1d2433; }
+.sign-card label { font-weight: 600; font-size: 15px; }
+.sign-card .fine { color: var(--muted); font-size: 13px; }
+.signed { background: #e6f4f1; border: 2px solid var(--teal); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
+.pageframe { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 30px; }
+.pageframe iframe { display: block; width: 100%; border: 0; min-height: 600px; }
+.missing { padding: 60px 20px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .mission.done .check { animation: pop .35s ease; } @keyframes pop { 50% { transform: scale(1.3); } } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="appjs">
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     GROWN-UP SETUP: paste your Google Apps Script web app URL
+     between the quotes below. It ends in /exec
+     ========================================================== */
+  var GALLERY_URL = ""; // demo: no Google Sheet
+
+  var FONTS_HREF = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap";
+  var SC = "<" + "/script>";
+
+  var SHAPES = {
+    voice: { sym: "▲", name: "The Voice", short: "Voice", power: "I speak up when something is wrong.", challenge: "Say “that’s not okay” the next time you see someone being unkind." },
+    includer: { sym: "♥", name: "The Includer", short: "Includer", power: "I make sure everyone belongs.", challenge: "Sit with someone new at lunch this week." },
+    helper: { sym: "✚", name: "The Helper", short: "Helper", power: "I jump in and pitch in.", challenge: "Help with one job without being asked." },
+    organizer: { sym: "■", name: "The Organizer", short: "Organizer", power: "I bring people together with a plan.", challenge: "Get three friends to help with one good idea." },
+    creator: { sym: "★", name: "The Creator", short: "Creator", power: "I change minds with art and words.", challenge: "Make one poster about something you care about." },
+    giver: { sym: "●", name: "The Giver", short: "Giver", power: "I share what people need.", challenge: "Give something you don’t use to someone who needs it." }
+  };
+  var SHAPE_ORDER = ["voice", "includer", "helper", "organizer", "creator", "giver"];
+
+  var ISSUES = [
+    ["homelessness", "Homelessness", "🏠", "homes"], ["animals", "Animal Welfare", "🐶", "animals"], ["education", "Education", "📚", "school"],
+    ["bullying", "Bullying", "🤝", "kindness"], ["environment", "The Environment", "🌎", "earth"], ["hunger", "Hunger", "🍎", "food"]
+  ];
+  function issueName(k) { var r = ISSUES.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : ""; }
+
+  var SCENES = {
+    kindness: { name: "Kindness", sky: "lightpink, lightskyblue", pics: ["🤝", "❤️", "😊", "🌈"] },
+    homes: { name: "Homes", sky: "lightskyblue, wheat", pics: ["🏠", "🏡", "❤️", "🛏️"] },
+    animals: { name: "Shelter Pets", sky: "lightgreen, khaki", pics: ["🐶", "🐱", "🐾", "🏠"] },
+    school: { name: "School", sky: "lavender, lightyellow", pics: ["📚", "🏫", "✏️", "🎒"] },
+    earth: { name: "Clean Earth", sky: "skyblue, lightgreen", pics: ["🌎", "♻️", "🌳", "🌊"] },
+    food: { name: "Food", sky: "lightyellow, lightsalmon", pics: ["🍎", "🥕", "🥪", "🥛"] },
+    veterans: { name: "Veterans Day", sky: "aliceblue, lightcoral", pics: ["🇺🇸", "🎖️", "⭐", "🕊️"] },
+    ocean: { name: "Ocean", sky: "deepskyblue, mediumturquoise", pics: ["🌊", "🐠", "🐢", "🐳"] },
+    park: { name: "Park", sky: "skyblue, yellowgreen", pics: ["🌳", "🌷", "🐿️", "🌳"] },
+    city: { name: "City", sky: "lightsteelblue, lavender", pics: ["🏙️", "🚌", "🚦", "🏢"] }
+  };
+  var DEFAULT_SCENE = "kindness";
+
+  var THEMES = {
+    sunrise: { name: "Sunrise", words: "midnightblue", title: "navy", fact: "orangered", sticker: "orangered" },
+    ocean: { name: "Ocean", words: "midnightblue", title: "teal", fact: "steelblue", sticker: "teal" },
+    garden: { name: "Garden", words: "darkgreen", title: "darkgreen", fact: "seagreen", sticker: "seagreen" },
+    grape: { name: "Grape", words: "indigo", title: "purple", fact: "mediumvioletred", sticker: "rebeccapurple" },
+    lemonade: { name: "Lemonade", words: "darkslategray", title: "darkorange", fact: "deeppink", sticker: "deeppink" },
+    firetruck: { name: "Firetruck", words: "maroon", title: "firebrick", fact: "crimson", sticker: "firebrick" }
+  };
+
+  var EMOJIS = [
+    ["Take action", ["📣", "✊", "🙋", "✍️", "📜", "✅", "🙌", "💪", "👉", "🗣️", "⭐", "🏆"]],
+    ["Helping and giving", ["🤝", "🤗", "👐", "🙏", "🎁", "💝", "📦", "🧺", "🛒", "💖", "🌟", "✨"]],
+    ["People", ["👧", "🧒", "👦", "🧑", "👩", "👨", "👵", "👴", "👪", "👫", "🧑‍🤝‍🧑", "👶"]],
+    ["Veterans Day", ["🇺🇸", "🎖️", "🕊️", "⭐", "🌟", "💙", "❤️", "🪖"]],
+    ["Homes and shelter", ["🏠", "🏡", "🏘️", "🏢", "⛺", "🛏️", "🛌", "🔑", "🚪", "🧥", "🧣", "🧤", "🧦", "🍲"]],
+    ["Kindness and bullying", ["🛑", "✋", "🙅", "💬", "👂", "🤗", "😊", "😢", "😟", "🌈", "💖", "🤝"]],
+    ["Earth and water", ["🌎", "🌍", "🌏", "💧", "🚰", "🌊", "🌧️", "🐢", "🐋", "🐟", "🐠", "🐬", "🦆", "☀️", "🌬️", "🚲"]],
+    ["Trees and plants", ["🌳", "🌲", "🌴", "🌱", "🌿", "🍃", "🍀", "🌻", "🌷", "🌸", "🌼", "🍎", "🐝", "🦋", "🐛", "🐞"]],
+    ["Trash and plastic", ["🥤", "🧴", "🛍️", "🧃", "🥫", "🍾", "🗑️", "🚯", "♻️", "🧹", "🧤", "🚮"]],
+    ["Pets and vets", ["🐶", "🐱", "🐾", "🦴", "🦮", "🐕‍🦺", "🐩", "🐈", "🐰", "🐹", "🩺", "🏥"]],
+    ["Wild animals", ["🐿️", "🦔", "🐦", "🦉", "🐥", "🐸", "🐙", "🦀", "🐴", "🐮", "🐷", "🐑", "🐔", "🐼", "🐨", "🦁", "🐯", "🦊", "🐻", "🦒", "🐘", "🦓"]],
+    ["Food and hunger", ["🥫", "🍽️", "🛒", "🧺", "🍲", "🥛", "🍎", "🍊", "🍌", "🍇", "🍓", "🥕", "🥦", "🌽", "🍅", "🥔", "🍞", "🧀", "🥚", "🥪", "🍝", "🍚", "🥗", "🍪", "🧃", "💧"]],
+    ["School", ["🏫", "📚", "📖", "📝", "✏️", "🖍️", "🎒", "🧑‍🏫", "🧪", "💻", "🎨", "🎵", "📏", "🌍"]],
+    ["Town", ["🏘️", "🏙️", "🏢", "🏛️", "🚌", "🚲", "🚦", "🏥", "🚒", "🚓", "⛪", "🏪"]],
+    ["Sports and play", ["🛝", "⚽", "🏀", "🏈", "⚾", "🎾", "🏐", "🏓", "🛹", "🚴", "🤸", "🏃", "🪁", "🏅", "🏆", "👟"]],
+    ["Feelings", ["❤️", "🧡", "💛", "💚", "💙", "💜", "🤎", "🖤", "🤍", "😊", "😂", "🥰", "😍", "🤔", "😢", "😭", "😟", "😮", "😎", "🙌", "💪", "🎉", "💡"]]
+  ];
+  var MAX_EMOJI = 8;
+
+  var PART_ICONS = [
+    ["fact", "Did you know?", ["📊", "🔢", "📈", "💡", "❗", "📚"]],
+    ["cta", "Take action", ["✍️", "📣", "🙋", "🤝", "✅", "👉"]]
+  ];
+  var COLOR_CHIPS = [
+    ["Light colors: great for your background", ["white", "lightyellow", "lemonchiffon", "gold", "khaki", "wheat", "peachpuff", "mistyrose", "pink", "lightpink", "thistle", "lavender", "aliceblue", "lightcyan", "paleturquoise", "lightskyblue", "skyblue", "honeydew", "palegreen", "lightgreen"]],
+    ["Bold colors: great for words and your sticker", ["black", "dimgray", "navy", "midnightblue", "royalblue", "dodgerblue", "teal", "darkcyan", "seagreen", "forestgreen", "limegreen", "olive", "indigo", "purple", "rebeccapurple", "mediumvioletred", "deeppink", "hotpink", "crimson", "red", "firebrick", "tomato", "orangered", "darkorange", "chocolate", "saddlebrown"]]
+  ];
+
+  var STEPS = [
+    { key: "badge", label: "My badge", time: "3 min" },
+    { key: "petition", label: "Type my petition", time: "15 min" },
+    { key: "pop", label: "Design my poster", time: "8 min" },
+    { key: "code", label: "Code Lab", time: "17 min" },
+    { key: "publish", label: "Publish", time: "2 min" }
+  ];
+
+  var MISSIONS = [
+    { id: "page", tag: "Mission 1", title: "Paint your background", how: "Find <code>body</code>. Change one or both colors inside <code>linear-gradient( )</code>" },
+    { id: "titleColor", tag: "Mission 2", title: "Change your slogan color", how: "Find <code>h1</code>. Change the color after <code>color:</code>" },
+    { id: "titleSize", tag: "Mission 3", title: "Make your slogan bigger or smaller", how: "In <code>h1</code>, change <code>64px</code> to a new number, like <code>80px</code>" },
+    { id: "words", tag: "Mission 4", title: "Change some words", how: "Find words between tags, like <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>. Type new ones." },
+    { id: "sticker", tag: "Mission 5", title: "Restyle your action sticker", how: "In <code>.cta</code>, change the <code>background:</code> color or the <code>border-radius</code> number" },
+    { id: "factColor", tag: "Bonus", title: "Color your fact", how: "In <code>.fact</code>, change the color after <code>color:</code>" },
+    { id: "emojiTitle", tag: "Bonus", title: "Put an emoji in your slogan", how: "Copy an emoji from your page and paste it inside <code>&lt;h1&gt;</code>" },
+    { id: "morePics", tag: "Bonus", title: "Fill your picture", how: "Planting lots of trees? Copy a whole line like <code>&lt;span class=\"pic\"&gt;🌳&lt;/span&gt;</code> and paste it again and again" }
+  ];
+
+  var BLANK = {
+    name: "", shapes: [], issue: "", billTitle: "", slogan: "", fact: "", cta: "", problem: "", solution: "",
+    emojis: ["🤝"], scene: "kindness", theme: "sunrise",
+    icons: { fact: "📊", cta: "✍️" }
+  };
+
+  var DRAFT_KEY = "ul-draft-v1";
+  var state = {
+    step: 0,
+    form: clone(BLANK),
+    code: null, origCode: null, needsUpdate: false,
+    missions: {},
+    pageId: null, savedAt: null,
+    confirm: null,
+    pv: null
+  };
+  var singleTab = "poster", signAgain = false;
+
+  var pages = [];
+  var loaded = false, loadError = "";
+  var galleryOn = true; // demo gallery lives in the browser
+  var grownup = false;
+  try { grownup = localStorage.getItem("ul-grownup") === "1"; } catch (e) { }
+  var capsReady = true, canWrite = galleryOn;
+  var galleryConfirm = null;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.form) {
+        state.form = Object.assign(clone(BLANK), d.form);
+        state.form.icons = Object.assign(clone(BLANK.icons), d.form.icons || {});
+        if (!state.form.emojis || !state.form.emojis.length) state.form.emojis = [(SCENES[state.form.scene] || SCENES[DEFAULT_SCENE]).pics[0]];
+        state.code = d.code || null; state.origCode = d.origCode || null;
+        state.missions = d.missions || {}; state.pageId = d.pageId || null; state.savedAt = d.savedAt || null;
+        state.step = Math.min(Math.max(d.step || 0, 0), STEPS.length - 1);
+        state.needsUpdate = !!d.needsUpdate;
+      }
+    } catch (e) { }
+  }
+  var draftTimer = null;
+  function saveDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ form: state.form, code: state.code, origCode: state.origCode, missions: state.missions, pageId: state.pageId, savedAt: state.savedAt, step: state.step, needsUpdate: state.needsUpdate }));
+      } catch (e) { }
+    }, 300);
+  }
+
+  /* ---------- Kid page code generation ---------- */
+  function shapeNames(shapes) {
+    return shapes.filter(function (s) { return SHAPES[s]; }).map(function (s) { return SHAPES[s].short; });
+  }
+  function leaderPhrase(shapes) {
+    var n = shapeNames(shapes);
+    if (!n.length) return "a leader";
+    return n.map(function (x) { return "a " + x; }).join(" and ");
+  }
+  function genStyle(f) {
+    var t = THEMES[f.theme] || THEMES.sunrise, s = SCENES[f.scene] || SCENES[DEFAULT_SCENE];
+    return "<style>\n" +
+      "  /* 🎨 MISSION 1: your whole poster's background */\n" +
+      "  body {\n    background: linear-gradient(" + s.sky + ");\n    color: " + t.words + ";\n  }\n\n" +
+      "  /* 🎨 MISSION 2 and 3: your SLOGAN color and size */\n" +
+      "  h1 {\n    color: " + t.title + ";\n    font-size: 64px;\n  }\n\n" +
+      "  /* 💡 BONUS: your fact color */\n" +
+      "  .fact {\n    color: " + t.fact + ";\n  }\n\n" +
+      "  /* ✍️ MISSION 5: your action sticker */\n" +
+      "  .cta {\n    background: " + t.sticker + ";\n    color: white;\n    border-radius: 999px;\n  }\n" +
+      "</style>";
+  }
+  function para(v, fallback) {
+    v = (v || "").trim();
+    return v ? "    <p>" + esc(v).replace(/\n+/g, "<br>") + "</p>" : "    <p class=\"todo\">" + fallback + "</p>";
+  }
+  function genBody(f) {
+    var name = (f.name || "").trim() || "Your Name";
+    var title = (f.billTitle || "").trim() || "My Petition Title";
+    var slogan = (f.slogan || "").trim() || "My Poster Slogan!";
+    var shapes = f.shapes.filter(function (k) { return SHAPES[k]; });
+    var ic = Object.assign({}, BLANK.icons, f.icons || {});
+    var out = [];
+    out.push("<" + "!-- ✏️ MISSION 4: change the words between the tags -->");
+    out.push("<div class=\"pics\">");
+    f.emojis.forEach(function (p) { out.push("  <span class=\"pic\">" + p + "</span>"); });
+    out.push("</div>", "");
+    out.push("<h1>" + esc(slogan) + "</h1>");
+    out.push("<p class=\"title\">📜 Petition to " + esc(title) + "</p>");
+    if (f.issue) out.push("<p class=\"issue\">Issue: " + esc(issueName(f.issue)) + "</p>");
+    out.push("");
+    out.push("<div class=\"fact\">");
+    out.push("  <h2>" + ic.fact + " Did you know?</h2>");
+    out.push(para(f.fact, "Add your strongest fact in Step 3!").replace(/^    /, "  "));
+    out.push("</div>", "");
+    out.push("<p class=\"cta\">" + ic.cta + " " + (((f.cta || "").trim()) ? esc(f.cta.trim()) : "Add your call to action in Step 3!") + "</p>", "");
+    var styleWords = shapes.length ? shapes.map(function (k) { return SHAPES[k].short; }).join(" and the ") : "";
+    out.push("<p class=\"credit\">" + (shapes.length ? shapes.map(function (k) { return SHAPES[k].sym; }).join(" ") + " by " + esc(name) + " the " + esc(styleWords) : "by " + esc(name)) + "</p>");
+    return out.join("\n");
+  }
+  /* ---------- The plain petition (typed, no Code Lab) ---------- */
+  var PETITION_CSS = "*{box-sizing:border-box}body{margin:0;padding:32px 22px 40px;background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65}" +
+    ".doc{max-width:680px;margin:0 auto}.kicker{font-family:Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border-bottom:3px double #111;padding-bottom:8px;margin:0}" +
+    "h1{font-size:30px;line-height:1.2;margin:16px 0 6px}.meta{font-family:Arial,sans-serif;font-size:14px;color:#555;margin:0 0 8px}" +
+    "h2{font-size:20px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid #bbb}p{margin:0 0 12px}.by{margin-top:24px}.by b{font-style:italic}" +
+    ".todo{color:#999;font-style:italic}ol.sigs{font-family:Arial,sans-serif;font-size:16px;padding-left:30px;margin:0}.sigs li{padding:7px 0;border-bottom:1px solid #ddd}.sigs .help{display:block;color:#555;font-size:14px}" +
+    ".note{font-family:Arial,sans-serif;font-size:15px;color:#555}@media print{body{padding:0}}";
+  function paras(v, fallback) {
+    v = (v || "").trim();
+    if (!v) return "<p class=\"todo\">" + fallback + "</p>";
+    return v.split(/\n\s*\n|\n/).filter(function (x) { return x.trim(); }).map(function (x) { return "<p>" + esc(x.trim()) + "</p>"; }).join("");
+  }
+  function signer(f) {
+    var shapes = (f.shapes || []).filter(function (k) { return SHAPES[k]; });
+    var nm = (f.name || "").trim() || "Your Name";
+    return shapes.length ? nm + " the " + shapes.map(function (k) { return SHAPES[k].short; }).join(" and the ") : nm;
+  }
+  function genPetition(f, sigs, paper, mode) {
+    sigs = sigs || []; paper = paper || 0;
+    var title = (f.billTitle || "").trim();
+    var who = esc(signer(f));
+    var list;
+    if (mode === "builder") list = "<p class=\"note\">When people sign your petition online, their names show up here.</p>";
+    else if (mode === "download") list = "<p class=\"note\">Sign online at your class website, or sign the paper copy.</p>";
+    else {
+      var named = sigs.filter(function (g) { return (g.name || "").trim(); }), taps = sigs.length - named.length;
+      list = named.length ? "<ol class=\"sigs\">" + named.map(function (g) { return "<li>" + esc(g.name) + (g.help ? "<span class=\"help\">" + esc(g.help) + "</span>" : "") + "</li>"; }).join("") + "</ol>" : "";
+      if (taps) list += "<p class=\"note\">✍️ " + (named.length ? "Plus " : "") + taps + (taps === 1 ? " person" : " people") + " tapped to sign.</p>";
+      if (!sigs.length) list = "<p class=\"note\">No one has signed online yet. Be the first!</p>";
+      if (paper) list += "<p class=\"note\">Plus " + paper + (paper === 1 ? " signature" : " signatures") + " on paper.</p>";
+    }
+    var total = sigs.length + paper;
+    return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+      "<title>" + esc(title ? "Petition to " + title : "My petition") + "</title><style>" + PETITION_CSS + "</style></head><body><div class=\"doc\">" +
+      "<p class=\"kicker\">Petition</p>" +
+      "<h1>" + (title ? "Petition to " + esc(title) : "<span class=\"todo\">Petition to…</span>") + "</h1>" +
+      "<p class=\"meta\">" + (f.issue ? "Issue: " + esc(issueName(f.issue)) + " · " : "") + "Started by " + who + " · Upstanders Lab</p>" +
+      "<h2>Part 1: The Problem</h2>" + paras(f.problem, "Type Part 1 of your petition.") +
+      "<h2>Part 2: Our Proposed Solution</h2>" + paras(f.solution, "Type Part 2 of your petition.") +
+      "<p class=\"by\">Signed,<br><b>" + who + "</b></p>" +
+      "<h2>Signatures" + (mode ? "" : " (" + total + ")") + "</h2>" + list +
+      "</div></body></html>";
+  }
+  function genCode(f) { return genStyle(f) + "\n\n" + genBody(f) + "\n"; }
+  function splitStyle(code) {
+    var m = code.match(/<style[\s\S]*?<\/style>/i);
+    return m ? { style: m[0], rest: code.replace(m[0], "") } : { style: "", rest: code };
+  }
+  function currentCode() { return state.code != null ? state.code : genCode(state.form); }
+
+  var BASE_CSS = "*{box-sizing:border-box}body{margin:0;padding:22px 18px 30px;font-family:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;font-size:17px;color:#1d2433;background:#fff}" +
+    ".page{max-width:780px;margin:0 auto}" +
+    ".banner{border-radius:24px;min-height:160px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:4px 10px;font-size:clamp(44px,10vw,78px);padding:16px;overflow:hidden;background:#cfe8f5}" +
+    ".banner .pic{display:inline-block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}.banner .pic:nth-child(2n){transform:translateY(14px) rotate(-7deg)}.banner .pic:nth-child(3n){transform:translateY(-8px) rotate(6deg)}" +
+    "h1{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;line-height:1.05;margin:22px 0 4px;text-wrap:balance;font-weight:800}" +
+    ".by{margin:0 0 6px;font-weight:600;font-size:18px}.stickers{font-size:34px;letter-spacing:6px;margin:4px 0 12px;line-height:1.3}" +
+    ".box{color:#1d2433;padding:16px 20px;margin:0 0 14px;background:#fff;border:4px solid #8fc9c4;border-radius:20px;min-width:0;overflow-wrap:anywhere}" +
+    ".badge{display:flex;gap:16px;align-items:center}.badge .shape{font-size:40px;line-height:1;min-width:72px;height:72px;padding:0 12px;flex:none;display:grid;place-items:center;border-radius:36px;background:#f3f3f3;white-space:nowrap}" +
+    ".sponsor-label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.7}.sponsor{font-size:28px;margin:0}" +
+    "h2{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;margin:0 0 4px;font-size:23px;line-height:1.15}.box p{margin:0}" +
+    ".grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}" +
+    ".summary{font-size:20px;font-weight:500;margin:0 0 16px;max-width:60ch}.help p{font-size:20px;font-weight:600}.anthem{font-style:italic;font-size:19px}" +
+    ".todo{opacity:.5;font-style:italic}" +
+    "h1{text-align:center}.title{text-align:center;font-size:22px;font-weight:700;margin:6px 0 2px}.issue{text-align:center;margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75}" +
+    ".box.fact{border-style:dashed}.fact p{font-size:22px;font-weight:700;line-height:1.35}" +
+    ".sign{text-align:center;font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:24px;font-weight:800;margin:18px 0 0}" +
+    ".credit{text-align:center;font-size:15px;font-weight:600;opacity:.75;margin:8px 0 0}" +
+    "html{min-height:100%}body{min-height:100vh;padding:28px 22px 36px}" +
+    ".pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px;font-size:clamp(46px,10vw,80px);line-height:1.15;margin:0 0 4px}" +
+    ".pics .pic{display:inline-block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}.pics .pic:nth-child(2n){transform:translateY(10px) rotate(-7deg)}.pics .pic:nth-child(3n){transform:translateY(-6px) rotate(6deg)}" +
+    ".fact{text-align:center;max-width:600px;margin:30px auto 0}.fact h2{color:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}.fact p{color:inherit;font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:30px;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}" +
+    ".cta{display:block;width:fit-content;max-width:100%;margin:30px auto 0;padding:14px 30px;font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:26px;font-weight:800;line-height:1.2;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15)}" +
+    ".credit{margin-top:26px}" +
+    "h1{overflow-wrap:break-word}@media (max-width:520px){h1{font-size:clamp(34px,11vw,60px)!important}.fact p{font-size:24px}.cta{font-size:22px;padding:12px 22px}}" +
+    ".made{margin-top:22px;font-size:13px;opacity:.75;text-align:center}";
+
+  function wrapPage(code, meta) {
+    var name = (meta && meta.name) || "";
+    var title = (meta && meta.billTitle) ? "Petition to " + meta.billTitle : "My petition";
+    return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+      "<title>" + esc(title) + (name ? " · " + esc(name) : "") + "</title>" +
+      "<link rel=\"stylesheet\" href=\"" + FONTS_HREF + "\"><style>" + BASE_CSS + "</style></head><body><div class=\"page\">" +
+      code + "</div></body></html>";
+  }
+
+  /* ---------- Missions ---------- */
+  function cssVal(code, sel, prop) {
+    var st = splitStyle(code).style;
+    var re = new RegExp("(^|[\\s}])" + sel.replace(".", "\\.") + "\\s*\\{([^}]*)\\}");
+    var m = st.match(re);
+    if (!m) return null;
+    var p = m[2].match(new RegExp("(^|[;\\s{])" + prop + "\\s*:\\s*([^;}]+)"));
+    return p ? p[2].trim().toLowerCase() : null;
+  }
+  function checkMissions() {
+    var c = state.code, o = state.origCode;
+    if (c == null || o == null) return;
+    var m = state.missions;
+    if (cssVal(c, "body", "background") !== cssVal(o, "body", "background")) m.page = true;
+    if (cssVal(c, "h1", "color") !== cssVal(o, "h1", "color")) m.titleColor = true;
+    if (cssVal(c, "h1", "font-size") !== cssVal(o, "h1", "font-size")) m.titleSize = true;
+    if (splitStyle(c).rest.replace(/\s+/g, " ").trim() !== splitStyle(o).rest.replace(/\s+/g, " ").trim()) m.words = true;
+    if (cssVal(c, ".cta", "background") !== cssVal(o, ".cta", "background") || cssVal(c, ".cta", "border-radius") !== cssVal(o, ".cta", "border-radius") || cssVal(c, ".cta", "color") !== cssVal(o, ".cta", "color")) m.sticker = true;
+    if (cssVal(c, ".fact", "color") !== cssVal(o, ".fact", "color")) m.factColor = true;
+    var pics = function (x) { return (x.match(/class="pic"/g) || []).length; };
+    if (pics(c) > pics(o)) m.morePics = true;
+    var h1 = c.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    try { if (h1 && /\p{Extended_Pictographic}/u.test(h1[1])) m.emojiTitle = true; } catch (e) { }
+  }
+  function missionCount() { return MISSIONS.filter(function (x) { return state.missions[x.id]; }).length; }
+
+  /* ---------- Preview ---------- */
+  var previewTimer = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 220);
+  }
+  function updatePreview() {
+    var fr = $("#preview-frame");
+    if (!fr) return;
+    var pet = pvMode() === "petition";
+    fr.srcdoc = pet ? genPetition(state.form, [], 0, "builder") : wrapPage(currentCode(), state.form);
+    var url = $("#preview-url");
+    if (url) url.textContent = pet ? petitionFile() : fileName();
+    var note = $("#preview-note");
+    if (note) note.textContent = pet ? "This is your real petition. It changes as you type." : "This is your real poster. It changes as you work.";
+    $all("[data-pv]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pv") === (pet ? "petition" : "poster")); });
+  }
+  function pvMode() { return state.pv || (state.step <= 1 ? "petition" : "poster");
+  }
+  function slug(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 14); }
+  function fileName() { return (slug(state.form.name) || "my") + "-poster.html"; }
+  function petitionFile() { return (slug(state.form.name) || "my") + "-petition.html"; }
+
+  /* ---------- Form changes ---------- */
+  var STYLE_PROPS = [["body", "background"], ["body", "color"], ["h1", "color"], ["h1", "font-size"], [".fact", "color"], [".cta", "background"], [".cta", "color"], [".cta", "border-radius"]];
+  function setCssVal(style, sel, prop, val) {
+    var re = new RegExp("((?:^|[\\s}])" + sel.replace(".", "\\.") + "\\s*\\{)([^}]*)(\\})");
+    return style.replace(re, function (all, open, body, close) {
+      var re2 = new RegExp("((?:^|[;\\s{])" + prop + "\\s*:\\s*)([^;}]+)");
+      return open + body.replace(re2, function (m, before) { return before + val; }) + close;
+    });
+  }
+  function norm(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+  /* Bring Step 1-3 choices into the kid's code, keeping anything they changed themselves. */
+  function syncCode(includeWords) {
+    var fresh = genCode(state.form);
+    var kid = splitStyle(state.code), orig = splitStyle(state.origCode || fresh), nw = splitStyle(fresh);
+    var style = kid.style || nw.style;
+    STYLE_PROPS.forEach(function (sp) {
+      var k = cssVal(state.code, sp[0], sp[1]), o = cssVal(state.origCode || fresh, sp[0], sp[1]), n = cssVal(fresh, sp[0], sp[1]);
+      if (k !== null && k === o && n !== null && n !== o) style = setCssVal(style, sp[0], sp[1], n);
+    });
+    var wordsEdited = norm(kid.rest) !== norm(orig.rest);
+    if (!wordsEdited || includeWords) {
+      state.code = style + nw.rest;
+      state.origCode = fresh;
+      state.needsUpdate = false;
+    } else {
+      state.code = style + kid.rest;
+      state.origCode = nw.style + orig.rest;
+      state.needsUpdate = norm(orig.rest) !== norm(nw.rest);
+    }
+  }
+  function onFormChange() {
+    if (state.code != null) {
+      syncCode(false);
+      var n = $("#update-notice");
+      if (n) n.hidden = !state.needsUpdate;
+    }
+    saveDraft();
+    schedulePreview();
+    refreshStepMarks();
+  }
+  function applyFormToCode() {
+    syncCode(true);
+    saveDraft();
+  }
+
+  function stepDone(i) {
+    var f = state.form;
+    if (i === 0) return !!f.name.trim() && f.shapes.length > 0;
+    if (i === 1) return !!(f.issue && f.billTitle.trim() && f.problem.trim() && f.solution.trim());
+    if (i === 2) return !!(f.slogan.trim() && f.fact.trim() && (f.cta || "").trim() && f.emojis.length > 0);
+    if (i === 3) return missionCount() >= 3;
+    if (i === 4) return !!state.savedAt;
+    return false;
+  }
+  function refreshStepMarks() {
+    $all(".step-btn").forEach(function (b, i) { b.classList.toggle("done", stepDone(i) && i !== state.step); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h === "gallery") return { view: "gallery" };
+    if (/^[a-z0-9-]+-upstanders-[a-z0-9]{4}$/.test(h) || /^p-[a-z0-9-]+$/.test(h)) return { view: "page", id: h };
+    return { view: "build" };
+  }
+
+  function sunMark() {
+    return '<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="11" fill="var(--teal)"/><path d="M19 28.5s-9-5.4-9-11.6a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7c0 6.2-9 11.6-9 11.6z" fill="var(--sun)"/></svg>';
+  }
+
+  function render() {
+    var r = route();
+    var app = $("#app");
+    var head = '<header class="top"><div class="wrap">' +
+      '<div class="brand">' + sunMark() + '<div class="brand-text"><span class="brand-kicker">Interactive demo</span><span class="brand-name">Upstanders <em>Lab</em></span></div></div>' +
+      '<nav class="nav" aria-label="Sections"><button data-go="build"' + (r.view === "build" ? ' aria-current="page"' : "") + '>Build my page</button><button data-go="gallery"' + (r.view !== "build" ? ' aria-current="page"' : "") + '>Class gallery</button></nav>' +
+      '</div></header>';
+    var body = r.view === "gallery" ? renderGallery() : r.view === "page" ? renderSingle(r.id) : renderBuilder();
+    var demoBar = '<div class="demo-bar"><div class="wrap"><span>✨ <b>Try it!</b> In the camp version, 3rd and 4th graders launched their own petition websites that worked on any device, with a live class gallery where classmates and families signed. This demo saves your work in this browser, so it’s here when you come back. To build a new one instead, click <button type="button" class="demo-reset">Start over</button> or open the site in a different browser.</span></div></div>';
+    var credit = '<footer class="credit"><div class="wrap"><div class="mats"><b>Camp materials that build up to this page:</b> <a href="materials/Upstanders_Lab_Lesson_Plan.pdf" target="_blank" rel="noopener">Lesson plan</a> · <a href="materials/Upstander_Type_Quiz.pdf" target="_blank" rel="noopener">Upstander quiz</a> · <a href="materials/Issue_Quiz.pdf" target="_blank" rel="noopener">Issue quiz</a> · <a href="materials/Upstanders_Issue_Stories.pdf" target="_blank" rel="noopener">Issue stories</a> · <a href="materials/Write_Your_Petition_Worksheet.pdf" target="_blank" rel="noopener">Petition worksheet</a></div>Designed by Alex Cirone · <a href="https://alexcirone.com" target="_blank" rel="noopener">alexcirone.com</a></div></footer>';
+    app.innerHTML = head + demoBar + body + credit;
+    $all("[data-go]", app).forEach(function (b) {
+      b.addEventListener("click", function () { location.hash = b.getAttribute("data-go"); });
+    });
+    if (r.view === "build") bindBuilder();
+    else if (r.view === "gallery") bindGallery();
+    else bindSingle(r.id);
+  }
+
+  function renderBuilder() {
+    var steps = STEPS.map(function (s, i) {
+      return '<button class="step-btn' + (stepDone(i) && i !== state.step ? " done" : "") + '" data-step="' + i + '"' + (i === state.step ? ' aria-current="step"' : "") + '>' +
+        '<span class="num">' + (i + 1) + '</span><span class="lbl"><b>' + s.label + '</b><small>about ' + s.time + '</small></span></button>';
+    }).join("");
+    var wide = state.step === 3;
+    return '<div class="wrap"><nav class="steps" aria-label="Steps">' + steps + '</nav>' +
+      '<div class="bench' + (wide ? " wide" : "") + '"><section class="panel" id="panel">' + renderStep() + '</section>' +
+      '<aside class="preview"><div class="pv-tabs" role="group" aria-label="Show"><button data-pv="petition">📜 My petition</button><button data-pv="poster">🎨 My poster</button></div><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url" id="preview-url">' + esc(fileName()) + '</span></div>' +
+      '<iframe id="preview-frame" title="Live preview of your page" sandbox=""></iframe></div>' +
+      '<p class="preview-note" id="preview-note"></p></aside></div></div>';
+  }
+
+  function updateNotice() {
+    return '<div class="notice" id="update-notice"' + (state.needsUpdate ? "" : " hidden") + '><p>You changed words in the Code Lab, so your new words, picture, and stickers are waiting. Press the button to add them. Your Code Lab colors and sizes stay.</p><button class="btn primary small" data-act="apply-update">Add them to my page</button></div>';
+  }
+  function pager() {
+    var prev = state.step > 0 ? '<button class="btn ghost" data-act="prev">← Back</button>' : "<span></span>";
+    var next = state.step < STEPS.length - 1 ? '<button class="btn primary" data-act="next">Next: ' + STEPS[state.step + 1].label + ' →</button>' : "";
+    return '<div class="pager">' + prev + next + '</div>';
+  }
+
+  function renderStep() {
+    var f = state.form;
+    var s = state.step;
+    if (s === 0) {
+      var tiles = SHAPE_ORDER.map(function (k) {
+        var sh = SHAPES[k];
+        return '<button class="shape" data-shape="' + k + '" aria-pressed="' + (f.shapes.indexOf(k) >= 0) + '"><span class="sym">' + sh.sym + '</span><b>' + sh.name.replace("The ", "") + '</b></button>';
+      }).join("");
+      return '<h2>Step 1 · My upstander badge</h2><p class="lead">Look at your upstander quiz. Which shape did you circle the most?</p>' + updateNotice() +
+        '<div class="field"><label for="f-name">My first name</label><input type="text" id="f-name" data-f="name" maxlength="24" autocomplete="off" placeholder="First name only" value="' + esc(f.name) + '"></div>' +
+        '<div class="field"><span class="label">My upstander type</span><span class="hint">Tie? Pick both. You can pick up to 2.</span><div class="shapes">' + tiles + '</div></div>' +
+        '<div id="power-box">' + powerBox() + '</div>' + pager();
+    }
+    if (s === 1) {
+      var issues = ISSUES.map(function (r) { return '<button class="shape" data-issue="' + r[0] + '" aria-pressed="' + (f.issue === r[0]) + '"><span class="sym">' + r[2] + '</span><b>' + r[1] + '</b></button>'; }).join("");
+      return '<h2>Step 2 · Type my petition</h2><p class="lead">Type your petition from your worksheet. A petition is plain and serious: just your words, no emojis. Colors and fun come next on your poster!</p>' + updateNotice() +
+        '<div class="field"><span class="label">My issue</span><div class="shapes">' + issues + '</div></div>' +
+        '<div class="field"><label for="f-billTitle">Petition to…</label><span class="hint">Finish the title. What do you want people to help do?</span><input type="text" id="f-billTitle" data-f="billTitle" maxlength="70" autocomplete="off" value="' + esc(f.billTitle) + '"></div>' +
+        fieldBig("problem", "Part 1 · The problem", "Convince people this problem is real. Use a fact and the word because.", "The problem is…") +
+        fieldBig("solution", "Part 2 · Our proposed solution", "Tell people what they can do to help fix it, and what you will do. End by asking people to sign.", "We can solve this by…") +
+        '<div class="tip"><p><b>Need another fact?</b> Search a kid-safe site like kiddle.co or kidtopia.info for 5 minutes. Then ask a grown-up to check it.</p></div>' + pager();
+    }
+    if (s === 2) {
+      var scenes = Object.keys(SCENES).map(function (k) {
+        var sc = SCENES[k];
+        return '<button class="scene" data-scene="' + k + '" aria-pressed="' + (f.scene === k) + '"><span class="art" style="background:linear-gradient(' + sc.sky + ')">' + sc.pics.slice(0, 3).join("") + '</span><span class="nm">' + sc.name + '</span></button>';
+      }).join("");
+      var themes = Object.keys(THEMES).map(function (k) {
+        var t = THEMES[k];
+        return '<button class="theme" data-theme-pick="' + k + '" aria-pressed="' + (f.theme === k) + '"><span class="sw"><i style="background:' + t.words + '"></i><i style="background:' + t.title + '"></i><i style="background:' + t.fact + '"></i><i style="background:' + t.sticker + '"></i></span><b>' + t.name + '</b></button>';
+      }).join("");
+      var cats = '<div id="emoji-grid" style="display:flex;flex-direction:column;gap:10px">' + emojiGridHtml() + '</div>';
+      return '<h2>Step 3 · Design my poster</h2><p class="lead">Your poster gets people to read and sign your petition. Keep the words short and bold!</p>' + updateNotice() +
+        fieldIn("slogan", "My slogan", "Every Pet Deserves a Home!", 60) +
+        '<div class="field"><label for="f-fact">Did you know? My strongest fact</label><span class="hint">Pick the fact that will make people stop and read. It goes in a big box on your poster.</span><textarea class="txt" id="f-fact" data-f="fact" maxlength="300" rows="2" >' + esc(f.fact) + '</textarea></div>' +
+        '<div class="field"><label for="f-cta">My call to action</label><span class="hint">One short sentence that tells people what to do.</span><input type="text" id="f-cta" data-f="cta" maxlength="90" autocomplete="off" value="' + esc(f.cta) + '"></div>' +
+        '<div class="field"><p class="sub">Pick a picture</p><span class="hint">This sets your poster\'s background colors and adds one emoji. You can add more next.</span><div class="scenes">' + scenes + '</div></div>' +
+        '<div class="field"><p class="sub">Make the picture yours <small style="font-family:var(--font-body);font-size:14px;color:var(--muted);font-weight:400">(<span id="emoji-count">' + f.emojis.length + '</span> of ' + MAX_EMOJI + ')</small></p>' +
+        '<span class="hint">Tap an emoji to add it. Tap it again to add another one, like lots of trees! To take one out, tap it up here in your picture. Want even more? Copy them in the Code Lab.</span>' +
+        '<div class="tray" id="tray">' + trayHtml() + '</div>' + cats + '</div>' + pager();
+    }
+    if (s === 3) {
+      if (state.code == null) { state.code = genCode(state.form); state.origCode = state.code; saveDraft(); }
+      var chips = COLOR_CHIPS.map(function (g) {
+        return '<span class="hint" style="display:block;margin:10px 0 6px;font-weight:600">' + g[0] + '</span><div class="chips">' + g[1].map(function (c) { return '<button class="chip" data-copy="' + c + '" title="Copy ' + c + '"><i style="background:' + c + (c === "white" ? ';box-shadow:inset 0 0 0 1px #bbb' : '') + '"></i>' + c + '</button>'; }).join("") + '</div>';
+      }).join("");
+      return '<h2>Step 4 · Code Lab</h2><p class="lead">This is the real code for your poster. Finish 3 missions, then try a bonus. Watch your poster change! (Your petition stays plain.)</p>' + updateNotice() +
+        '<div class="missions" id="missions">' + missionsHtml() + '</div>' +
+        '<div class="tip"><p><b>Code clues.</b> <code>&lt;h1&gt;</code> opens a title and <code>&lt;/h1&gt;</code> closes it. Words go in between.</p><p>Every style line ends with a semicolon <code>;</code>. Text between <code>/*</code> and <code>*/</code> is a note for people. The computer skips it.</p></div>' +
+        '<div class="editor"><div class="editor-bar"><span>' + esc(fileName()) + '</span><span class="spacer"></span><span id="reset-area"><button class="btn small" data-act="reset-ask">Start my code over</button></span></div>' +
+        '<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your page code">' + esc(state.code) + '</textarea></div>' +
+        '<div class="field"><span class="label">Color names you can try</span><span class="hint">Tap one to copy it. Then paste it after <code style="font-family:var(--font-code)">background:</code> or <code style="font-family:var(--font-code)">color:</code>, or inside <code style="font-family:var(--font-code)">linear-gradient( )</code></span>' + chips + '<span class="status" id="copy-status" aria-live="polite"></span></div>' +
+        '<div class="field"><span class="label">Emojis for your poster</span><span class="hint">Tap one to copy it. Click in your code where you want it, like right after <code style="font-family:var(--font-code)">&lt;h2&gt;</code> or in your sentence, then press Ctrl + V (Cmd + V on a Mac).</span>' + boxEmojiHtml() + '<span class="status" id="emoji-status" aria-live="polite"></span></div>' + pager();
+    }
+    // publish
+    var checks = [
+      ["My name", !!f.name.trim()], ["My upstander type", f.shapes.length > 0], ["My issue", !!f.issue], ["Petition title", !!f.billTitle.trim()],
+      ["Part 1: The problem", !!f.problem.trim()], ["Part 2: Our proposed solution", !!f.solution.trim()],
+      ["Slogan and fact", !!(f.slogan.trim() && f.fact.trim())], ["Call to action", !!(f.cta || "").trim()], ["My picture", f.emojis.length > 0], ["3 code missions", missionCount() >= 3]
+    ];
+    var list = checks.map(function (c) { return '<li><span class="dot ' + (c[1] ? "yes" : "no") + '">' + (c[1] ? "✓" : "") + '</span>' + c[0] + '</li>'; }).join("");
+    var ready = !!(f.name.trim() && f.billTitle.trim());
+    var saved = state.pageId && state.savedAt ? '<div class="saved-card"><b>Your page is in the class gallery!</b><span>Your page code is</span><span class="code">#' + esc(state.pageId) + '</span><span class="hint" style="font-size:13px;color:var(--muted)">Grown-ups: add this to the end of the website link. Families who open it can see the poster and sign the petition.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary small" data-act="view-mine">See my page</button></div></div>' : "";
+    return '<h2>Step 5 · Publish</h2><p class="lead">Check your list. Then send your poster and petition to the class gallery, where people can sign it. In camp, this button launched each student’s petition as a real website, so families could sign from any device. Here, your page saves to the gallery in this browser.</p>' + updateNotice() +
+      '<ul class="checklist">' + list + '</ul>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn coral" data-act="save" id="save-btn"' + (ready ? "" : " disabled") + '>' + (state.savedAt ? "Send my changes" : "Send to the class gallery") + '</button>' +
+      '<button class="btn" data-act="download"' + (ready ? "" : " disabled") + '>Download my poster</button>' +
+      '<button class="btn" data-act="download-pet"' + (ready ? "" : " disabled") + '>Download my petition</button>' +
+      (ready ? "" : '<span class="status">Add your name and petition title first.</span>') + '</div>' +
+      '<p class="status" id="save-status" aria-live="polite">' + saveHint() + '</p>' + saved +
+      '<div id="newkid-area" style="border-top:1px solid var(--line);padding-top:14px"><button class="btn ghost small" data-act="new-ask">Start a new page for the next kid</button></div>' +
+      '<div class="pager"><button class="btn ghost" data-act="prev">← Back</button></div>';
+  }
+  function saveHint() {
+    if (!galleryOn) return "The class gallery isn't connected yet. You can still download your poster and petition.";
+    return state.savedAt ? "Sent! Changed something? Send it again." : "";
+  }
+  function fieldIn(key, label, ph, max) {
+    return '<div class="field"><label for="f-' + key + '">' + label + '</label><input type="text" id="f-' + key + '" data-f="' + key + '" maxlength="' + max + '" autocomplete="off" value="' + esc(state.form[key]) + '"></div>';
+  }
+  function fieldBig(key, label, hint, ph) {
+    return '<div class="field"><label for="f-' + key + '">' + label + '</label><span class="hint">' + hint + '</span><textarea class="txt" id="f-' + key + '" data-f="' + key + '" maxlength="1500" rows="7">' + esc(state.form[key]) + '</textarea></div>';
+  }
+  function fieldTa(key, label, ph) {
+    return '<div class="field"><label for="f-' + key + '">' + label + '</label><textarea class="txt" id="f-' + key + '" data-f="' + key + '" maxlength="400" rows="2">' + esc(state.form[key]) + '</textarea></div>';
+  }
+  function powerBox() {
+    var f = state.form;
+    if (!f.shapes.length) return "";
+    return f.shapes.map(function (k) {
+      var sh = SHAPES[k];
+      return '<div class="power"><p><b>' + sh.sym + " " + sh.name + '</b></p><p>Superpower: ' + esc(sh.power) + '</p><p style="color:var(--muted);font-size:14px">Upstander challenge: ' + esc(sh.challenge) + '</p></div>';
+    }).join('<div style="height:8px"></div>');
+  }
+  function emojiGridHtml() {
+    var f = state.form, sc = SCENES[f.scene] || SCENES[DEFAULT_SCENE];
+    var rows = [["Ideas for your " + sc.name.toLowerCase() + " picture", sc.pics]].concat(EMOJIS);
+    return rows.map(function (c) {
+      return '<div class="emoji-cat"><span class="label">' + esc(c[0]) + '</span><div class="emoji-row">' + c[1].map(function (e) {
+        return '<button data-emoji="' + e + '" aria-label="Add ' + e + '" aria-pressed="' + (f.emojis.indexOf(e) >= 0) + '">' + e + '</button>';
+      }).join("") + '</div></div>';
+    }).join("");
+  }
+  function boxEmojiHtml() {
+    return '<div class="paste-grid">' + PART_ICONS.map(function (row) {
+      return '<span class="paste-label">' + esc(row[1]) + '</span><span class="paste-row">' +
+        row[2].map(function (e) { return '<button class="paste-btn" data-copy="' + e + '" data-kind="emoji" aria-label="Copy ' + e + ' for ' + esc(row[1]) + '">' + e + '</button>'; }).join("") + '</span>';
+    }).join("") + '</div>';
+  }
+  function trayHtml() {
+    var f = state.form;
+    if (!f.emojis.length) return '<span class="empty">Your picture has no emojis. Tap some below to add them.</span>';
+    if (f.emojis.length >= MAX_EMOJI) return f.emojis.map(function (e, i) { return '<button data-unemoji="' + i + '" aria-label="Remove ' + e + '">' + e + '</button>'; }).join("") + '<span class="empty" style="flex-basis:100%">Your picture is full! Tap one to take it out, or add more in the Code Lab.</span>';
+    return f.emojis.map(function (e, i) { return '<button data-unemoji="' + i + '" aria-label="Remove ' + e + '">' + e + '</button>'; }).join("");
+  }
+  function missionsHtml() {
+    return MISSIONS.map(function (m) {
+      var d = !!state.missions[m.id];
+      return '<div class="mission' + (d ? " done" : "") + '"><span class="check">' + (d ? "✓" : "") + '</span><div><span class="tag">' + m.tag + '</span><b>' + m.title + '</b><small>' + m.how + '</small></div></div>';
+    }).join("");
+  }
+
+  function bindBuilder() {
+    var panel = $("#panel");
+    $all("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { goStep(parseInt(b.getAttribute("data-step"), 10)); });
+    });
+    panel.addEventListener("click", onPanelClick);
+    panel.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.id === "code") {
+        state.code = t.value; checkMissions();
+        var ms = $("#missions"); if (ms) ms.innerHTML = missionsHtml();
+        saveDraft(); schedulePreview(); refreshStepMarks();
+        return;
+      }
+      var k = t.getAttribute && t.getAttribute("data-f");
+      if (k) { state.form[k] = t.value; onFormChange(); }
+    });
+    $all("[data-pv]").forEach(function (b) {
+      b.addEventListener("click", function () { state.pv = b.getAttribute("data-pv"); updatePreview(); });
+    });
+    bindCodeKeys();
+    updatePreview();
+  }
+  function goStep(i) {
+    state.step = i; state.pv = null; saveDraft();
+    render();
+    window.scrollTo({ top: 0 });
+  }
+  function rerenderPanel() {
+    var p = $("#panel"); if (!p) return;
+    p.innerHTML = renderStep();
+  }
+  function onPanelClick(e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    var f = state.form;
+    if (t.hasAttribute("data-issue")) {
+      f.issue = t.getAttribute("data-issue");
+      var row = ISSUES.filter(function (x) { return x[0] === f.issue; })[0];
+      if (row && f.scene === BLANK.scene && f.emojis.join("") === BLANK.emojis.join("")) { f.scene = row[3]; f.emojis = [SCENES[row[3]].pics[0]]; }
+      $all("[data-issue]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-issue") === f.issue); });
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-shape")) {
+      var k = t.getAttribute("data-shape"), i = f.shapes.indexOf(k);
+      if (i >= 0) f.shapes.splice(i, 1); else { f.shapes.push(k); if (f.shapes.length > 2) f.shapes.shift(); }
+      $all("[data-shape]").forEach(function (b) { b.setAttribute("aria-pressed", f.shapes.indexOf(b.getAttribute("data-shape")) >= 0); });
+      $("#power-box").innerHTML = powerBox();
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-scene")) {
+      f.scene = t.getAttribute("data-scene");
+      f.emojis = [SCENES[f.scene].pics[0]];
+      var g = $("#emoji-grid"); if (g) g.innerHTML = emojiGridHtml();
+      $all("[data-scene]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-scene") === f.scene); });
+      refreshEmojiUi(); onFormChange(); return;
+    }
+    if (t.hasAttribute("data-theme-pick")) {
+      f.theme = t.getAttribute("data-theme-pick");
+      $all("[data-theme-pick]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-pick") === f.theme); });
+      onFormChange(); return;
+    }
+    if (t.hasAttribute("data-emoji")) {
+      var em = t.getAttribute("data-emoji");
+      if (f.emojis.length < MAX_EMOJI) f.emojis.push(em);
+      refreshEmojiUi(); onFormChange(); return;
+    }
+    if (t.hasAttribute("data-unemoji")) {
+      f.emojis.splice(parseInt(t.getAttribute("data-unemoji"), 10), 1);
+      refreshEmojiUi(); onFormChange(); return;
+    }
+    if (t.hasAttribute("data-copy")) {
+      var val = t.getAttribute("data-copy"), isEmoji = t.getAttribute("data-kind") === "emoji";
+      var st = $(isEmoji ? "#emoji-status" : "#copy-status");
+      var fallback = function () {
+        if (!st) return;
+        if (!isEmoji) { st.textContent = "Type this color: " + val; return; }
+        var ta = $("#code");
+        if (ta) {
+          var pos = ta.selectionStart || 0;
+          ta.value = ta.value.slice(0, pos) + val + ta.value.slice(ta.selectionEnd || pos);
+          ta.selectionStart = ta.selectionEnd = pos + val.length;
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+          st.textContent = "Added " + val + " where your cursor was in the code.";
+        }
+      };
+      try {
+        navigator.clipboard.writeText(val).then(function () { if (st) st.textContent = "Copied " + val + "! Now paste it into your code."; }, fallback);
+      } catch (err) { fallback(); }
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "next") goStep(state.step + 1);
+    else if (act === "prev") goStep(state.step - 1);
+    else if (act === "apply-update") {
+      applyFormToCode();
+      if (state.step === 3) { var ta = $("#code"); if (ta) ta.value = state.code; }
+      var n = $("#update-notice"); if (n) n.hidden = true;
+      schedulePreview();
+    }
+    else if (act === "reset-ask") {
+      $("#reset-area").innerHTML = '<span class="confirm" style="background:transparent;padding:0"><span>Erase your code changes?</span><button class="btn coral small" data-act="reset-yes">Yes, start over</button><button class="btn small" data-act="reset-no">Keep my code</button></span>';
+    }
+    else if (act === "reset-no") { $("#reset-area").innerHTML = '<button class="btn small" data-act="reset-ask">Start my code over</button>'; }
+    else if (act === "reset-yes") {
+      state.code = genCode(state.form); state.origCode = state.code; state.needsUpdate = false;
+      saveDraft(); rerenderPanel(); bindCodeKeys(); schedulePreview();
+    }
+    else if (act === "save") saveToGallery();
+    else if (act === "view-mine") { if (state.pageId) { location.hash = state.pageId; } }
+    else if (act === "download") downloadPage(currentCode(), state.form, $("#save-status"));
+    else if (act === "download-pet") downloadPetition(state.form, $("#save-status"));
+    else if (act === "new-ask") {
+      $("#newkid-area").innerHTML = '<div class="confirm"><span>Clear this computer for the next kid? Sent pages stay in the gallery.</span><button class="btn coral small" data-act="new-yes">Yes, clear it</button><button class="btn small" data-act="new-no">Not yet</button></div>';
+    }
+    else if (act === "new-no") { $("#newkid-area").innerHTML = '<button class="btn ghost small" data-act="new-ask">Start a new page for the next kid</button>'; }
+    else if (act === "new-yes") {
+      state.form = clone(BLANK); state.code = null; state.origCode = null; state.needsUpdate = false; state.missions = {}; state.pageId = null; state.savedAt = null;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (err) { }
+      goStep(0);
+    }
+  }
+  function bindCodeKeys() {
+    var code = $("#code");
+    if (!code) return;
+    code.addEventListener("keydown", function (e) {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        var s = code.selectionStart, en = code.selectionEnd;
+        code.value = code.value.slice(0, s) + "  " + code.value.slice(en);
+        code.selectionStart = code.selectionEnd = s + 2;
+        code.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }
+  function refreshEmojiUi() {
+    var f = state.form;
+    $("#tray").innerHTML = trayHtml();
+    $("#emoji-count").textContent = f.emojis.length;
+    $all("[data-emoji]").forEach(function (b) { b.setAttribute("aria-pressed", f.emojis.indexOf(b.getAttribute("data-emoji")) >= 0); });
+  }
+
+  /* ---------- Saving ---------- */
+  function makeId(name, shapes) {
+    var a = "abcdefghjkmnpqrstuvwxyz23456789", r = "";
+    for (var i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
+    var style = shapes && shapes.length && SHAPES[shapes[0]] ? SHAPES[shapes[0]].short.toLowerCase().replace(/[^a-z]/g, "") : "upstander";
+    return (slug(name).replace(/-/g, "") || "kid") + "-" + style + "-upstanders-" + r;
+  }
+  function saving(on) { var b = $("#save-btn"); if (b) { b.disabled = on; b.textContent = on ? "Saving…" : (state.savedAt ? "Send my changes" : "Send to the class gallery"); } }
+  /* ---------- Demo gallery (in this browser only) ---------- */
+  var demoStore = null;
+  function demoSeed() {
+    function pg(id, votes, sigs, f) {
+      var form = Object.assign(clone(BLANK), f);
+      return { id: id, name: form.name, billTitle: form.billTitle, shapes: form.shapes, code: genCode(form), issue: form.issue, problem: form.problem, solution: form.solution,
+        votes: votes, updatedAt: "2026-11-11T19:00:00.000Z", signatures: sigs.map(function (x) { return { name: x[0], help: x[1] || "", time: "2026-11-11T20:00:00.000Z" }; }) };
+    }
+    return [
+      pg("mia-includer-upstanders-a1b2", 4, [["Grandma Rose", "I will donate a pet bed"], ["Jordan", "I will make a poster"], ["", ""], ["Ms. Lopez", "I will share this with my class"], ["", ""], ["Sam", ""]], {
+        name: "Mia", shapes: ["includer"], issue: "animals", billTitle: "Help Shelter Pets Find Homes", slogan: "Every Pet Deserves a Home!",
+        fact: "About 5.8 million dogs and cats went into shelters in 2024.", cta: "Help shelter pets! Sign my petition.",
+        problem: "The problem is that our animal shelters are too full. About 5.8 million dogs and cats went into shelters in 2024, and most of them were strays. Many pets wait a long time for a home.\nThis is unfair because every pet deserves a safe, loving family.",
+        solution: "We can solve this by helping more pets get adopted. Families can adopt from shelters instead of buying pets, and everyone can donate towels, blankets, and pet food. I will invite my friends to help me collect supplies for our shelter.\nPlease sign my petition!",
+        emojis: ["🐶", "🐱", "🐾", "🏠"], scene: "animals", theme: "garden", icons: { fact: "📊", cta: "✍️" } }),
+      pg("leo-helper-upstanders-c3d4", 2, [["Dad", "I will bring my own water bottle"], ["", ""], ["Priya", "I will help at the park cleanup"], ["", ""]], {
+        name: "Leo", shapes: ["helper"], issue: "environment", billTitle: "Keep Plastic Out of Our Parks", slogan: "Less Plastic, More Planet!",
+        fact: "Only about 9% of plastic gets recycled.", cta: "Bring a reusable bottle! Sign my petition.",
+        problem: "The problem is that our parks have too much plastic trash. In 2018, Americans threw away 35.7 million tons of plastic, and only about 9% of it was recycled. Plastic can hurt birds, fish, and turtles.\nThis matters because parks should be safe for animals and people.",
+        solution: "We can solve this by using less plastic. People can bring reusable water bottles and lunch boxes, and our town can put recycling bins in every park. I will help lead a park cleanup day.\nPlease sign if you agree!",
+        emojis: ["🌳", "🌳", "🌳", "♻️", "💧"], scene: "earth", theme: "ocean", icons: { fact: "📊", cta: "♻️" } }),
+      pg("ava-voice-upstanders-e5f6", 3, [["Coach T", "I will watch for kids who are alone"], ["Noah", "I will speak up"], ["", ""], ["", ""], ["Aunt Kim", ""]], {
+        name: "Ava", shapes: ["voice"], issue: "bullying", billTitle: "Make Recess Safe and Kind for Everyone", slogan: "Be an Upstander, Not a Bystander!",
+        fact: "When a kid steps in, bullying often stops in 10 seconds.", cta: "Speak up for others! Sign my petition.",
+        problem: "The problem is that some kids get bullied at recess, and other kids just watch. About 1 in 5 students ages 12 to 18 said they were bullied at school. Bullying makes kids feel scared and alone.\nThis is unfair because everyone deserves to feel safe at school.",
+        solution: "We can solve this by teaching every kid how to be an upstander. Kids can speak up, invite someone who is alone to play, and tell a trusted adult. I will speak up when I see someone being picked on.\nPlease sign my petition!",
+        emojis: ["🤝", "🛑", "💬", "😊"], scene: "kindness", theme: "grape", icons: { fact: "⏱️", cta: "📣" } })
+    ];
+  }
+  var GALLERY_KEY = "ul-demo-gallery-v1";
+  function demo() {
+    if (!demoStore) {
+      try { var raw = localStorage.getItem(GALLERY_KEY); var got = raw ? JSON.parse(raw) : null; if (Array.isArray(got)) demoStore = got; } catch (e) { demoStore = null; }
+      if (!demoStore) { try { demoStore = demoSeed(); } catch (e) { demoStore = []; } }
+    }
+    return demoStore;
+  }
+  function persistDemo() { try { localStorage.setItem(GALLERY_KEY, JSON.stringify(demoStore)); } catch (e) { } }
+  function api(body) {
+    return new Promise(function (resolve, reject) {
+      setTimeout(function () {
+        var store = demo(), now = new Date().toISOString();
+        var find = function (id) { return store.filter(function (p) { return p.id === id; })[0]; };
+        if (body.action === "save") {
+          var pgRec = clone(body.page); delete pgRec.html; delete pgRec.petitionHtml;
+          var old = find(pgRec.id);
+          if (old) { Object.assign(old, pgRec, { updatedAt: now }); }
+          else store.push(Object.assign(pgRec, { votes: 0, signatures: [], updatedAt: now }));
+          persistDemo(); return resolve({ ok: true, updatedAt: now });
+        }
+        var p = find(body.id);
+        if (!p) return reject(new Error("not found"));
+        if (body.action === "vote") { p.votes = Math.max(0, Math.min(99, body.votes | 0)); persistDemo(); return resolve({ ok: true, votes: p.votes }); }
+        if (body.action === "sign") {
+          if (p.signatures.length >= 300) return reject(new Error("full"));
+          var sig = { name: String(body.name || "").slice(0, 24), help: String(body.help || "").slice(0, 80), time: now };
+          p.signatures.push(sig); persistDemo(); return resolve({ ok: true, signature: sig });
+        }
+        reject(new Error("unknown action"));
+      }, 250);
+    });
+  }
+  async function saveToGallery() {
+    var st = $("#save-status");
+    if (!galleryOn) { if (st) { st.textContent = saveHint(); st.className = "status err"; } return; }
+    var f = state.form;
+    if (!state.pageId) state.pageId = makeId(f.name, f.shapes);
+    var rec = {
+      id: state.pageId, name: f.name.trim().slice(0, 24), billTitle: f.billTitle.trim().slice(0, 80), shapes: f.shapes.slice(0, 2),
+      code: currentCode().slice(0, 40000),
+      issue: f.issue, problem: f.problem.trim().slice(0, 1500), solution: f.solution.trim().slice(0, 1500)
+    };
+    rec.html = wrapPage(rec.code, rec);
+    rec.petitionHtml = genPetition(rec, [], 0, "download");
+    saving(true);
+    try {
+      var res = await api({ action: "save", page: rec });
+      state.savedAt = res.updatedAt || new Date().toISOString(); saveDraft();
+      rerenderPanel(); refreshStepMarks();
+      var s2 = $("#save-status"); if (s2) { s2.textContent = "Sent! Your page is in the class gallery."; s2.className = "status"; }
+    } catch (err) {
+      saving(false);
+      if (st) { st.textContent = "Your page didn't send. Check the internet, then try again. You can download it too."; st.className = "status err"; }
+    }
+  }
+  function downloadPage(code, meta, statusEl) { downloadHtml(wrapPage(code, meta), (slug(meta.name) || "my") + "-poster.html", statusEl); }
+  function downloadPetition(meta, statusEl) { downloadHtml(genPetition(meta, [], 0, "download"), (slug(meta.name) || "my") + "-petition.html", statusEl); }
+  function downloadHtml(html, fname, statusEl) {
+    try {
+      var blob = new Blob([html], { type: "text/html" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      if (statusEl) { statusEl.textContent = "Downloaded! Look in your Downloads folder."; statusEl.className = "status"; }
+    } catch (e) {
+      if (statusEl) { statusEl.textContent = "Downloading didn't work on this computer."; statusEl.className = "status err"; }
+    }
+  }
+
+  /* ---------- Gallery ---------- */
+  function sortedPages() {
+    return pages.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || "") || (a.id < b.id ? -1 : 1); });
+  }
+  function sigCount(p) { return (p.signatures ? p.signatures.length : 0) + (p.votes || 0); }
+  function symsFor(p) { return (p.shapes || []).map(function (k) { return SHAPES[k] ? SHAPES[k].sym : ""; }).join(" "); }
+  function renderGallery() {
+    var list = sortedPages();
+    var teacher = grownup ? '<div class="teacher"><h2>Grown-up mode is on</h2>' +
+      '<p>In class, each kid\'s link was the website\'s link plus their page code (like <b>#mia-includer-upstanders-a1b2</b>), and families signed from home. Teachers used grown-up mode to add signatures from the paper worksheets with the <b>− and +</b> buttons on each page. In this demo, everything saves in your browser.</p>' +
+      '<div><button class="btn small" data-act="grownup-off">Turn off grown-up mode</button></div></div>' : "";
+    var status = !galleryOn ? '<div class="empty-state"><b>The gallery isn\'t connected yet</b>A grown-up needs to paste the Google Sheet link into this website. Kids can still build and download their pages.</div>'
+      : !loaded ? '<div class="empty-state"><b>Loading pages…</b>' + esc(loadError) + '</div>' : "";
+    var cards = list.map(function (p) {
+      var conf = galleryConfirm === p.id;
+      return '<article class="card"><div class="thumb" data-open="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Open ' + esc(p.name) + '\'s page"><iframe sandbox="" loading="lazy" tabindex="-1" title="' + esc(p.name) + ' page preview" data-thumb="' + esc(p.id) + '"></iframe></div>' +
+        '<div class="body"><div class="who"><b>' + esc(p.name || "Upstander") + '</b><span class="syms">' + symsFor(p) + '</span></div><p class="bill">' + (p.billTitle ? "Petition to " + esc(p.billTitle) : "") + '</p>' +
+        '<div class="meta"><span>' + (sigCount(p) ? "✍️ " + sigCount(p) + (sigCount(p) === 1 ? " signature" : " signatures") : "#" + esc(p.id)) + '</span>' +
+
+        '</div></div></article>';
+    }).join("");
+    var empty = status || '<div class="empty-state"><b>No posters yet</b>Posters show up here when kids press <i>Send to the class gallery</i> in Step 5.</div>';
+    return '<div class="wrap" id="gallery-root"><div class="gallery-head"><div><h1>Our Veterans Day petitions</h1><p>' + list.length + (list.length === 1 ? " page" : " pages") + ' from the Upstanders Lab</p></div>' +
+      '<div class="actions">' + (galleryOn ? '<button class="btn ghost" data-act="refresh">Refresh</button>' : "") + (list.length ? '<button class="btn coral" data-act="share-start">Start share time →</button>' : "") + '</div></div>' +
+      teacher + (list.length ? '<div class="cards">' + cards + '</div>' : empty) + (grownup ? '' : '<p style="text-align:right;margin:0 0 24px"><button class="btn small ghost" data-act="grownup-on">Grown-up mode</button></p>') + '</div>';
+  }
+  function bindGallery() {
+    $all("[data-thumb]").forEach(function (fr) {
+      var p = pages.filter(function (x) { return x.id === fr.getAttribute("data-thumb"); })[0];
+      if (p) fr.srcdoc = wrapPage(p.code || "", p);
+    });
+    var app = $("#gallery-root");
+    app.addEventListener("click", galleryClick);
+    app.addEventListener("keydown", function (e) {
+      var t = e.target.closest && e.target.closest("[data-open]");
+      if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = t.getAttribute("data-open"); }
+    });
+  }
+  function galleryClick(e) {
+    var t = e.target.closest("[data-open],button");
+    if (!t) return;
+    if (t.hasAttribute("data-open")) { location.hash = t.getAttribute("data-open"); return; }
+    var act = t.getAttribute("data-act");
+    if (act === "share-start") { var l = sortedPages(); if (l.length) location.hash = l[0].id; }
+    if (act === "refresh") loadPages();
+    if (act === "grownup-on" || act === "grownup-off") {
+      grownup = act === "grownup-on";
+      try { localStorage.setItem("ul-grownup", grownup ? "1" : "0"); } catch (e) { }
+      render();
+    }
+  }
+
+  /* ---------- Single page / share time ---------- */
+  function renderSingle(id) {
+    var list = sortedPages();
+    var idx = -1;
+    list.forEach(function (p, i) { if (p.id === id) idx = i; });
+    if (idx < 0) {
+      return '<div class="wrap"><div class="missing"><h1 style="font-family:var(--font-display)">' + (loaded || !galleryOn ? "We can't find that page" : "Loading the page…") + '</h1><p>' + (loaded || !galleryOn ? "Check the page code, or open the class gallery." : "") + '</p><button class="btn primary" data-go="gallery">Open the class gallery</button></div></div>';
+    }
+    var p = list[idx];
+    var prev = idx > 0 ? list[idx - 1].id : "", next = idx < list.length - 1 ? list[idx + 1].id : "";
+    var votes = p.votes || 0;
+    var voteUi = (canWrite && grownup) ? '<div class="vote" aria-label="Paper signatures"><span>📝 Paper</span><button data-vote="-1" aria-label="One less">−</button><span class="n" id="vote-n">' + votes + '</span><button class="plus" data-vote="1" aria-label="One more">+</button></div>' : "";
+    var first = esc(p.name || "this kid");
+    var tabs = '<div class="pv-tabs" role="group" aria-label="Show" style="max-width:520px"><button data-tab="poster" aria-pressed="' + (singleTab === "poster") + '">🎨 Poster</button><button data-tab="petition" aria-pressed="' + (singleTab === "petition") + '">📜 Petition · sign it</button></div>';
+    var below = singleTab === "poster" ? '<div class="sign-cta"><button class="btn primary" data-tab="petition">📜 Read ' + first + '\'s whole petition →</button></div>' : signCard(p);
+    return '<div class="wrap"><div class="viewbar"><button class="btn ghost small" data-go="gallery">← Gallery</button>' +
+      '<div class="title"><b>' + esc(p.name) + ' <span style="color:var(--coral)">' + symsFor(p) + '</span></b><span>' + (p.billTitle ? 'Petition to ' + esc(p.billTitle) : '') + ' · page ' + (idx + 1) + ' of ' + list.length + '</span></div>' + voteUi +
+      '<button class="btn small" data-nav="' + prev + '"' + (prev ? "" : " disabled") + '>← Back</button><button class="btn primary small" data-nav="' + next + '"' + (next ? "" : " disabled") + '>Next kid →</button>' +
+      '<button class="btn small ghost" data-act="dl-page">Download</button></div>' + tapBar(p) + tabs +
+      '<div class="pageframe"><iframe id="single-frame" sandbox="allow-same-origin" title="' + esc(p.name) + (singleTab === "poster" ? '\'s poster' : '\'s petition') + '"></iframe></div>' + below + '</div>';
+  }
+  function signedKey(id) { return "ul-signed-" + id; }
+  function hasSigned(id) { try { return localStorage.getItem(signedKey(id)) === "1"; } catch (e) { return false; } }
+  function tapBar(p) {
+    var signed = hasSigned(p.id) && !signAgain, n = sigCount(p);
+    var btn = !galleryOn ? '<button class="tap" disabled>✍️ Tap to sign</button>'
+      : signed ? '<button class="tap done" aria-disabled="true">✓ You signed!</button>'
+      : '<button class="tap" data-act="tap-sign" aria-describedby="tap-note">✍️ Tap to sign</button>';
+    return '<div class="tapbar">' + btn + '<div class="tapcount" aria-live="polite"><b id="sig-total">' + n + '</b> ' + (n === 1 ? "signature" : "signatures") + '</div>' +
+      (signed ? '<button class="linkish" data-act="sign-again">Someone else here wants to sign</button>' : "") +
+      '<span class="fine" id="tap-note">' + (galleryOn ? "Agree with this petition? One tap adds your signature. Want your name on it? Open the petition and sign with your first name instead." : "Online signing starts once a grown-up connects the class gallery.") + '</span></div>';
+  }
+  function signCard(p) {
+    var first = esc(p.name || "this kid");
+    if (!galleryOn) return '<section class="sign-card"><h2>Sign this petition</h2><p>Online signing starts once a grown-up connects the class gallery.</p></section>';
+    if (hasSigned(p.id) && !signAgain) return '<section class="sign-card"><div class="signed">✓ You signed ' + first + '\'s petition. Thank you for being an upstander!</div><div><button class="btn small ghost" data-act="sign-again">Someone else here wants to sign</button></div></section>';
+    return '<section class="sign-card" aria-labelledby="sg-h"><h2 id="sg-h">Sign with your name</h2><p>Do you agree with ' + first + '? Add your name to the list. (Or just tap ✍️ at the top.)</p>' +
+      '<label for="sg-name">First name</label><input id="sg-name" type="text" maxlength="24" autocomplete="off" placeholder="First name only">' +
+      '<label for="sg-help">How I will help <span class="fine">(you can skip this)</span></label><input id="sg-help" type="text" maxlength="80" autocomplete="off" placeholder="I will donate a blanket">' +
+      '<div><button class="btn coral" data-act="sign">✍️ Sign this petition</button></div><p class="status" id="sg-status" aria-live="polite"></p>' +
+      '<p class="fine">Please use your first name only. Your name will show on this petition for anyone who has the link.</p></section>';
+  }
+  var voteTimer = null, pendingVotes = null;
+  function bindSingle(id) {
+    var p = pages.filter(function (x) { return x.id === id; })[0];
+    var fr = $("#single-frame");
+    if (p && fr) {
+      fr.addEventListener("load", function () { fit(fr); setTimeout(function () { fit(fr); }, 700); setTimeout(function () { fit(fr); }, 2000); });
+      fr.srcdoc = singleTab === "petition" ? genPetition(p, p.signatures || [], p.votes || 0) : wrapPage(p.code || "", p);
+    }
+    $all("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { singleTab = b.getAttribute("data-tab"); render(); if (singleTab === "petition") { var fr2 = $("#single-frame"); if (fr2) fr2.scrollIntoView({ block: "start" }); } }); });
+    var tap = $("[data-act='tap-sign']");
+    if (tap && p) tap.addEventListener("click", function () { tapSign(p, tap); });
+    $all("[data-act='sign-again']").forEach(function (again) { again.addEventListener("click", function () { signAgain = true; render(); var n = $("#sg-name"); if (n) n.focus(); }); });
+    var sb = $("[data-act='sign']");
+    if (sb && p) sb.addEventListener("click", function () { submitSign(p, sb); });
+    $all("#sg-name, #sg-help").forEach(function (inp) { inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && sb) { e.preventDefault(); submitSign(p, sb); } }); });
+    $all("[data-nav]").forEach(function (b) { b.addEventListener("click", function () { var to = b.getAttribute("data-nav"); if (to) { location.hash = to; window.scrollTo({ top: 0 }); } }); });
+    $all("[data-vote]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!p) return;
+        var cur = pendingVotes != null ? pendingVotes : (p.votes || 0);
+        cur = Math.max(0, Math.min(99, cur + parseInt(b.getAttribute("data-vote"), 10)));
+        pendingVotes = cur; $("#vote-n").textContent = cur;
+        clearTimeout(voteTimer);
+        voteTimer = setTimeout(function () {
+          var v = pendingVotes; pendingVotes = null;
+          p.votes = v;
+          var tot = $("#sig-total"); if (tot) tot.textContent = sigCount(p);
+          if (singleTab === "petition") { var fr3 = $("#single-frame"); if (fr3) fr3.srcdoc = genPetition(p, p.signatures || [], p.votes || 0); }
+          api({ action: "vote", id: p.id, votes: v }).catch(function () { });
+        }, 700);
+      });
+    });
+    var dl = $("[data-act='dl-page']");
+    if (dl && p) dl.addEventListener("click", function () { if (singleTab === "petition") downloadHtml(genPetition(p, p.signatures || [], p.votes || 0), (slug(p.name) || "my") + "-petition.html", null); else downloadPage(p.code || "", p, null); });
+  }
+  function tapSign(p, btn) {
+    var sig = { name: "", help: "" };
+    (p.signatures = p.signatures || []).push(sig);
+    btn.className = "tap done"; btn.textContent = "✓ You signed!"; btn.disabled = true;
+    var tot = $("#sig-total"); if (tot) { tot.textContent = sigCount(p); tot.classList.remove("pop"); void tot.offsetWidth; tot.classList.add("pop"); }
+    try { localStorage.setItem(signedKey(p.id), "1"); } catch (e) { }
+    api({ action: "sign", id: p.id, name: "", help: "" }).then(function () {
+      signAgain = false;
+      setTimeout(function () { if (!typingSign()) render(); }, 900);
+    }).catch(function () {
+      p.signatures.splice(p.signatures.indexOf(sig), 1);
+      try { localStorage.removeItem(signedKey(p.id)); } catch (e) { }
+      btn.className = "tap"; btn.textContent = "Try again ✍️"; btn.disabled = false;
+      if (tot) tot.textContent = sigCount(p);
+    });
+  }
+  function submitSign(p, btn) {
+    var nm = ($("#sg-name").value || "").replace(/\s+/g, " ").trim(), help = ($("#sg-help").value || "").replace(/\s+/g, " ").trim();
+    var st = $("#sg-status");
+    if (!nm) { st.textContent = "Type your first name first."; st.className = "status err"; $("#sg-name").focus(); return; }
+    btn.disabled = true; btn.textContent = "Signing…"; st.textContent = ""; st.className = "status";
+    api({ action: "sign", id: p.id, name: nm.slice(0, 24), help: help.slice(0, 80) }).then(function (res) {
+      (p.signatures = p.signatures || []).push(res.signature || { name: nm, help: help });
+      try { localStorage.setItem(signedKey(p.id), "1"); } catch (e) { }
+      signAgain = false; render();
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = "✍️ Sign this petition";
+      st.textContent = String(err && err.message) === "full" ? "This petition has all the signatures it can hold. Wow!" : "That didn't go through. Check the internet and try again.";
+      st.className = "status err";
+    });
+  }
+  function typingSign() { var a = $("#sg-name"), b = $("#sg-help"); return !!((a && a.value) || (b && b.value)); }
+  function fit(fr) {
+    try {
+      var d = fr.contentDocument;
+      if (d && d.documentElement) fr.style.height = (d.documentElement.scrollHeight + 8) + "px";
+    } catch (e) { fr.style.height = "1400px"; }
+  }
+
+  /* ---------- Loading the gallery ---------- */
+  var pollTimer = null;
+  function loadPages() {
+    pages = clone(demo());
+    loaded = true; loadError = "";
+    if (route().view !== "build" && pendingVotes == null && !typingSign()) render();
+  }
+  function startPolling() {
+    clearInterval(pollTimer);
+    // demo: no polling
+  }
+
+  window.addEventListener("hashchange", function () { galleryConfirm = null; singleTab = "poster"; signAgain = false; render(); if (route().view !== "build") loadPages(); startPolling(); });
+  loadDraft();
+  if (state.code != null) { syncCode(false); saveDraft(); }
+  render();
+  if (route().view !== "build") loadPages();
+  startPolling();
+})();
+</script>
+<script>
+{
+  const PREFIX = "ul-";
+  let armed = false, timer = 0;
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest ? e.target.closest(".demo-reset") : null;
+    if (!b) return;
+    e.preventDefault();
+    if (!armed) {
+      armed = true; b.textContent = "Tap again to erase your pages";
+      clearTimeout(timer);
+      timer = setTimeout(function () { armed = false; document.querySelectorAll(".demo-reset").forEach(function (x) { x.textContent = "Start over"; }); }, 4000);
+      return;
+    }
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); }); } catch (err) { }
+    try { sessionStorage.clear(); } catch (err) { }
+    location.hash = "build"; location.reload();
+  });
+}
+</script>
+</body>
+</html>
