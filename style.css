@@ -547,3 +547,16 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 .accent-lavender { --pop: #A893E6; --tint: #F3EFFC; --ink-pop: #5B3FB0; }
 .accent-teal     { --pop: #62C4C8; --tint: #EAF6F6; --ink-pop: #1F7378; }
 .accent-yellow   { --pop: #F2C94C; --tint: #FEF8E3; --ink-pop: #7F620A; }
+
+/* ---------- About page photo mosaic ---------- */
+.mosaic { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
+.mosaic figure { grid-column: span 2; }
+.mosaic figure.wide { grid-column: span 3; }
+.mosaic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
+.mosaic figure.wide img { aspect-ratio: 3 / 2; }
+.mosaic figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 800px) {
+    .mosaic { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .mosaic figure, .mosaic figure.wide { grid-column: span 1; }
+    .mosaic figure.wide { grid-column: span 2; }
+}
