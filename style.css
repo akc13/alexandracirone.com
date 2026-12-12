@@ -591,7 +591,6 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
 
 /* Purple period after the name, matching the Substack banner */
 .dot { color: var(--accent); }
-.name-part .dot { font-size: 0.45em; }
 
 /* "Why it matters" boxes (simulation page) */
 .detail .why-grid { max-width: none; list-style: none; padding: 0; margin: 0.5rem 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
