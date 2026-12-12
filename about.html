@@ -1,67 +1,80 @@
-<!-- This declares the document type to be HTML5 -->
 <!DOCTYPE html>
-<!-- This is the root element of the HTML page, 'lang="en"' specifies the language is English -->
 <html lang="en">
-<!-- This contains meta-information about the HTML document, which is not displayed on the page itself -->
 <head>
-    <!-- This specifies the character encoding for the document, UTF-8 is a standard that includes most characters -->
     <meta charset="UTF-8">
-    <!-- This makes the website responsive, so it looks good on different devices like phones and desktops -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- This sets the title of the page, which appears in the browser tab -->
     <title>Alex Cirone</title>
-    <!-- This links the external stylesheet to the HTML file -->
+    <!-- Inter: a clean, modern font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- This links to the Font Awesome icon library -->
+    <!-- Font Awesome icon library (for the LinkedIn and Substack icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<!-- End of the head section -->
 </head>
-<!-- This contains the visible content of the HTML document -->
 <body class="about-page">
 
-    <!-- This is the header section of the page, which contains the navigation -->
-    <header>
-        <!-- This is the navigation bar -->
-        <nav>
-            <!-- This is an unordered list that will hold our navigation links -->
-            <ul>
-                <!-- This is a list item containing a link to the Home page -->
-                <li><a href="index.html">Home</a></li>
-                <!-- This is a list item containing a link to the About page -->
-                <li><a href="about.html">About</a></li>
-                <!-- This is a list item containing a link to the Projects page -->
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
-        </nav>
+    <!-- Top bar: your name on the left, pages and social links on the right -->
+    <header class="site-header">
+        <div class="wrap">
+            <a href="index.html" class="wordmark">Alex Cirone<span class="dot">.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="social">
+                        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- This is the main content area of the page -->
-    <main>
-        <!-- This is a container for the about page content -->
-        <div class="about-container">
-            <!-- This is the placeholder for your profile picture -->
-            <img src="images/alex-profile-pic.jpg" alt="A photo of Alex Cirone" class="profile-pic">
-            <!-- This container holds the text content -->
-            <div class="about-text">
-                <!-- This heading introduces Alex -->
-                <h1>Hi, I’m Alex, and I’m a big believer in people.</h1>
-                <p>It all started in college, when I began volunteering in West Philly public school classrooms. I kept meeting kids who were brilliant, funny and full of ideas, and who rarely got the chance to show anyone who they could be. Those classrooms set the direction for my life. I went on to join Teach For America, teaching first in the Bronx and then in Nashville, and my favorite moment is still the same: a young person realizing that they matter and that they can make the world better. Maybe it’s a letter to city council, a petition their whole school signs, speaking up for someone else, or even building a project in their community. I’ve spent my career building programs that create more of those moments, for more kids, in more places.</p>
-                <p>These days I build interactive online experiences that pull kids in and then send them right back out into the real world, caring about their neighborhoods and doing something about it. I build platforms with AI, and I love understanding how it actually works. I’ve even built my own unsupervised learning models. I’m always working out safety guidelines for using AI with students, so it helps kids grow instead of doing the thinking for them. To me, the future of edtech is technology that gets kids excited about everything beyond the screen.</p>
-                <p>I love seeing people at their best, and I’ve learned that usually all it takes is someone believing they can get there.</p>
-                <p>Outside of work, you’ll find me moving, hanging out with animals, and soaking up community wherever I can.</p>
+    <main class="section" style="padding-top:7rem">
+        <div class="wrap about">
+            <div>
+                <div class="kicker">About</div>
+                <h1>Hi, I&rsquo;m Alex, and I&rsquo;m a big believer in people.</h1>
+                <p>It all started in college, when I began volunteering in West Philly public school classrooms. I kept meeting kids who were brilliant, funny and full of ideas, and who rarely got the chance to show anyone who they could be. Those classrooms set the direction for my life. I went on to join Teach For America, teaching first in the Bronx and then in Nashville, and my favorite moment is still the same: a young person realizing that they matter and that they can make the world better. Maybe it&rsquo;s a letter to city council, a petition their whole school signs, speaking up for someone else, or even building a project in their community. I&rsquo;ve spent my career building programs that create more of those moments, for more kids, in more places.</p>
+                <p>These days I build interactive online experiences that pull kids in and then send them right back out into the real world, caring about their neighborhoods and doing something about it. I build platforms with AI, and I love understanding how it actually works. I&rsquo;ve even built my own unsupervised learning models. I&rsquo;m always working out safety guidelines for using AI with students, so it helps kids grow instead of doing the thinking for them. To me, the future of edtech is technology that gets kids excited about everything beyond the screen.</p>
+                <p>I love seeing people at their best, and I&rsquo;ve learned that usually all it takes is someone believing they can get there.</p>
+                <p>Outside of work, you&rsquo;ll find me moving, volunteering, spending time with dogs, and enjoying community as much as possible.</p>
             </div>
+        </div>
+
+        <!-- Photos -->
+        <div class="wrap mosaic">
+            <figure class="wide"><img src="images/about/classroom.jpg" alt="Alex in a group hug with a class of students"><figcaption>In the classroom</figcaption></figure>
+            <figure class="wide"><img src="images/about/collaborating.jpg" alt="Alex working with colleagues at a laptop"><figcaption>Building together</figcaption></figure>
+            <figure><img src="images/about/mountain.jpg" alt="Alex with a black dog on a mountaintop"><figcaption>On the trail with the love of my life</figcaption></figure>
+            <figure><img src="images/about/dogs.jpg" alt="Alex sitting on the ground surrounded by dogs"><figcaption>Volunteering in Greece</figcaption></figure>
+            <figure><img src="images/about/marathon.jpg" alt="Alex running in a marathon"><figcaption>Marathon day</figcaption></figure>
         </div>
     </main>
 
-    <!-- This is the vertical social media bar -->
-    <div class="social-bar">
-        <!-- This is a link to your LinkedIn profile -->
-        <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <!-- This is a link to your Substack profile, represented by a bookmark icon -->
-        <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
-    </div>
+    <!-- Contact -->
+    <section class="contact">
+        <div class="wrap"><div class="contact-inner">
+            <div>
+                <h2>Interested in chatting, or in something I&rsquo;ve built?</h2>
+                <p>Reach out. I&rsquo;d love to hear from you.</p>
+            </div>
+            <a class="btn" href="mailto:hi@alexcirone.com"><i class="fa-solid fa-envelope"></i> hi@alexcirone.com</a>
+        </div></div>
+    </section>
 
-<!-- End of the body section -->
+    <!-- Footer with social links -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Alex Cirone</span>
+            <div class="social">
+                <a href="https://www.linkedin.com/in/alex-cirone-535850119/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://substack.com/@alexcirone" target="_blank" rel="noopener" aria-label="Substack"><i class="fas fa-bookmark"></i></a>
+            </div>
+        </div>
+    </footer>
+
 </body>
-<!-- End of the HTML document -->
-</html> 
+</html>
