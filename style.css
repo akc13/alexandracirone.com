@@ -606,3 +606,4 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
     50% { transform: scale(1.25); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.15); }
 }
 @media (prefers-reduced-motion: reduce) { .eyebrow::before { animation: none; } }
+.eyebrow::before { flex-shrink: 0; }
